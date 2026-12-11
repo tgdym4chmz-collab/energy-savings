@@ -1,0 +1,34 @@
+name: Fetch energy data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - name: Fetch Octopus data
+        env:
+          OCTOPUS_API_KEY: ${{ secrets.OCTOPUS_API_KEY }}
+          OCTOPUS_MPAN: ${{ secrets.OCTOPUS_MPAN }}
+          OCTOPUS_METER_SERIAL: ${{ secrets.OCTOPUS_METER_SERIAL }}
+        run: python fetch_data.py
+
+      - name: Save results
+        run: |
+          git config user.name "energy-bot"
+          git config user.email "energy-bot@users.noreply.github.com"
+          git add data
+          git commit -m "Update energy data" || echo "No changes"
+          git push
