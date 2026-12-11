@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import requests
 
 LONDON = ZoneInfo("Europe/London")
-DAYS_BACK = 60
+START_DATE = datetime(2025, 10, 1, tzinfo=timezone.utc)
 OUTPUT_FILE = "data/octopus_daily.json"
 
 api_key = os.environ["OCTOPUS_API_KEY"]
@@ -15,7 +15,7 @@ mpan = os.environ["OCTOPUS_MPAN"]
 serial = os.environ["OCTOPUS_METER_SERIAL"]
 
 now = datetime.now(timezone.utc)
-start = now - timedelta(days=DAYS_BACK)
+start = START_DATE
 
 url = (
     "https://api.octopus.energy/v1/electricity-meter-points/"
