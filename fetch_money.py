@@ -1,0 +1,210 @@
+import json
+import os
+from bisect import bisect_right
+from collections import defaultdict
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+import requests
+
+LONDON = ZoneInfo("Europe/London")
+UTC = timezone.utc
+START_DATE = datetime(2025, 10, 1, tzinfo=UTC)
+OUTPUT_FILE = "data/octopus_money.json"
+BASE = "https://api.octopus.energy/v1"
+
+api_key = os.environ["OCTOPUS_API_KEY"]
+account = os.environ["OCTOPUS_ACCOUNT_NUMBER"]
+auth = (api_key, "")
+now = datetime.now(UTC)
+
+
+def parse(text):
+    return datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def fmt(dt):
+    return dt.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def get_all(url, params=None, use_auth=True, soft=False):
+    """Fetch every page of results. Errors stay short so no private
+    details ever reach the public logs."""
+    rows = []
+    while url:
+        try:
+            r = requests.get(
+                url, params=params, auth=auth if use_auth else None, timeout=60
+            )
+        except requests.RequestException:
+            if soft:
+                return None
+            raise SystemExit("Could not reach Octopus.")
+        if r.status_code != 200:
+            if soft:
+                return None
+            raise SystemExit(f"Octopus returned status {r.status_code}.")
+        data = r.json()
+        rows.extend(data.get("results", []))
+        url = data.get("next")
+        params = None
+    return rows
+
+
+class Rates:
+    """A list of prices, each valid for a period of time."""
+
+    def __init__(self, rows):
+        self.rows = sorted(rows, key=lambda row: row[0])
+        self.starts = [row[0] for row in self.rows]
+
+    def at(self, t):
+        i = bisect_right(self.starts, t) - 1
+        if i < 0:
+            return None
+        start, end, value = self.rows[i]
+        if end is not None and t >= end:
+            return None
+        return value
+
+
+def load_rates(tariff_code, kind, start, end):
+    if not tariff_code.startswith("E-1R-"):
+        raise SystemExit("This tariff type is not supported yet.")
+    product = tariff_code[5:-2]
+    url = f"{BASE}/products/{product}/electricity-tariffs/{tariff_code}/{kind}/"
+    params = {"period_from": fmt(start), "period_to": fmt(end), "page_size": 1500}
+    rows = get_all(url, params, use_auth=False)
+    return Rates(
+        [
+            (
+                parse(row["valid_from"]),
+                parse(row["valid_to"]) if row.get("valid_to") else None,
+                row["value_inc_vat"],
+            )
+            for row in rows
+        ]
+    )
+
+
+def load_agreements(mp, is_export):
+    agreements = []
+    for a in mp.get("agreements", []):
+        start = max(parse(a["valid_from"]), START_DATE)
+        end = parse(a["valid_to"]) if a.get("valid_to") else now
+        end = min(end, now)
+        if end <= start:
+            continue
+        code = a["tariff_code"]
+        agreements.append(
+            {
+                "start": start,
+                "end": end,
+                "unit": load_rates(code, "standard-unit-rates", start, end),
+                "standing": None
+                if is_export
+                else load_rates(code, "standing-charges", start, end),
+            }
+        )
+    return agreements
+
+
+def find_agreement(agreements, t):
+    for a in agreements:
+        if a["start"] <= t < a["end"]:
+            return a
+    return None
+
+
+def load_readings(mp):
+    readings = {}
+    for meter in mp.get("meters", []):
+        url = (
+            f"{BASE}/electricity-meter-points/{mp['mpan']}"
+            f"/meters/{meter.get('serial_number')}/consumption/"
+        )
+        params = {
+            "period_from": fmt(START_DATE),
+            "period_to": fmt(now),
+            "page_size": 25000,
+            "order_by": "period",
+        }
+        rows = get_all(url, params, soft=True)
+        for row in rows or []:
+            readings[row["interval_start"]] = row["consumption"]
+    return readings
+
+
+# Find the meters on your account that are currently in use
+try:
+    r = requests.get(f"{BASE}/accounts/{account}/", auth=auth, timeout=60)
+except requests.RequestException:
+    raise SystemExit("Could not reach Octopus.")
+if r.status_code != 200:
+    raise SystemExit(f"Octopus account lookup returned status {r.status_code}.")
+
+points = []
+for prop in r.json().get("properties", []):
+    for mp in prop.get("electricity_meter_points", []):
+        if any(a.get("valid_to") is None for a in mp.get("agreements", [])):
+            points.append(mp)
+
+import_kwh = defaultdict(float)
+import_pence = defaultdict(float)
+standing_pence = defaultdict(float)
+export_kwh = defaultdict(float)
+export_pence = defaultdict(float)
+
+for mp in points:
+    is_export = bool(mp.get("is_export"))
+    agreements = load_agreements(mp, is_export)
+    readings = load_readings(mp)
+    kwh_total = export_kwh if is_export else import_kwh
+    pence_total = export_pence if is_export else import_pence
+    days_seen = set()
+
+    for start_text, consumption in readings.items():
+        t = parse(start_text)
+        day = t.astimezone(LONDON).date().isoformat()
+        days_seen.add(day)
+        kwh_total[day] += consumption
+        agreement = find_agreement(agreements, t)
+        if agreement:
+            rate = agreement["unit"].at(t)
+            if rate is not None:
+                pence_total[day] += consumption * rate
+
+    if not is_export:
+        for day in days_seen:
+            midnight = datetime.fromisoformat(day).replace(tzinfo=LONDON)
+            agreement = find_agreement(agreements, midnight)
+            if agreement and agreement["standing"]:
+                charge = agreement["standing"].at(midnight)
+                if charge is not None:
+                    standing_pence[day] += charge
+
+# Today is incomplete, so leave it out
+today = datetime.now(LONDON).date().isoformat()
+rows = []
+for day in sorted(set(import_kwh) | set(export_kwh)):
+    if day == today:
+        continue
+    rows.append(
+        {
+            "date": day,
+            "import_kwh": round(import_kwh[day], 3),
+            "import_cost_gbp": round(import_pence[day] / 100, 2),
+            "standing_charge_gbp": round(standing_pence[day] / 100, 2),
+            "export_kwh": round(export_kwh[day], 3),
+            "export_earned_gbp": round(export_pence[day] / 100, 2),
+        }
+    )
+
+if not rows:
+    raise SystemExit("No data found.")
+
+os.makedirs("data", exist_ok=True)
+with open(OUTPUT_FILE, "w") as f:
+    json.dump(rows, f, indent=2)
+
+print(f"Saved {len(rows)} days. Latest: {rows[-1]['date']}")
