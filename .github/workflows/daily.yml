@@ -25,6 +25,12 @@ jobs:
           OCTOPUS_METER_SERIAL: ${{ secrets.OCTOPUS_METER_SERIAL }}
         run: python fetch_data.py
 
+      - name: Fetch Octopus costs and exports
+        env:
+          OCTOPUS_API_KEY: ${{ secrets.OCTOPUS_API_KEY }}
+          OCTOPUS_ACCOUNT_NUMBER: ${{ secrets.OCTOPUS_ACCOUNT_NUMBER }}
+        run: python fetch_money.py
+
       - name: Save results
         run: |
           git config user.name "energy-bot"
