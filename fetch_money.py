@@ -146,8 +146,17 @@ if r.status_code != 200:
 points = []
 for prop in r.json().get("properties", []):
     for mp in prop.get("electricity_meter_points", []):
-        if any(a.get("valid_to") is None for a in mp.get("agreements", [])):
+        if any(
+            parse(a["valid_from"]) <= now
+            and (a.get("valid_to") is None or parse(a["valid_to"]) > now)
+            for a in mp.get("agreements", [])
+        ):
             points.append(mp)
+
+print(
+    f"Meter points in use: {len(points)} "
+    f"({sum(1 for p in points if p.get('is_export'))} export)"
+)
 
 import_kwh = defaultdict(float)
 import_pence = defaultdict(float)
