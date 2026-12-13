@@ -1,0 +1,2462 @@
+[
+  {
+    "date": "2025-10-29",
+    "gas_kwh": 24.719,
+    "gas_cost_gbp": 1.59,
+    "gas_standing_gbp": 0.4
+  },
+  {
+    "date": "2025-10-30",
+    "gas_kwh": 43.458,
+    "gas_cost_gbp": 2.37,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-10-31",
+    "gas_kwh": 27.3,
+    "gas_cost_gbp": 1.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-01",
+    "gas_kwh": 28.31,
+    "gas_cost_gbp": 1.54,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-02",
+    "gas_kwh": 32.91,
+    "gas_cost_gbp": 1.8,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-03",
+    "gas_kwh": 34.818,
+    "gas_cost_gbp": 1.9,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-04",
+    "gas_kwh": 18.447,
+    "gas_cost_gbp": 1.01,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-05",
+    "gas_kwh": 20.13,
+    "gas_cost_gbp": 1.1,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-06",
+    "gas_kwh": 8.101,
+    "gas_cost_gbp": 0.44,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-07",
+    "gas_kwh": 12.724,
+    "gas_cost_gbp": 0.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-08",
+    "gas_kwh": 13.936,
+    "gas_cost_gbp": 0.76,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-09",
+    "gas_kwh": 19.535,
+    "gas_cost_gbp": 1.07,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-10",
+    "gas_kwh": 17.74,
+    "gas_cost_gbp": 0.97,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-11",
+    "gas_kwh": 39.407,
+    "gas_cost_gbp": 2.15,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-12",
+    "gas_kwh": 36.882,
+    "gas_cost_gbp": 2.01,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-13",
+    "gas_kwh": 15.956,
+    "gas_cost_gbp": 0.87,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-14",
+    "gas_kwh": 32.529,
+    "gas_cost_gbp": 1.77,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-15",
+    "gas_kwh": 47.43,
+    "gas_cost_gbp": 2.59,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-16",
+    "gas_kwh": 24.977,
+    "gas_cost_gbp": 1.36,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-17",
+    "gas_kwh": 49.517,
+    "gas_cost_gbp": 2.7,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-18",
+    "gas_kwh": 47.789,
+    "gas_cost_gbp": 2.61,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-19",
+    "gas_kwh": 70.252,
+    "gas_cost_gbp": 3.83,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-20",
+    "gas_kwh": 65.831,
+    "gas_cost_gbp": 3.59,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-21",
+    "gas_kwh": 69.388,
+    "gas_cost_gbp": 3.79,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-22",
+    "gas_kwh": 54.487,
+    "gas_cost_gbp": 2.97,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-23",
+    "gas_kwh": 51.2,
+    "gas_cost_gbp": 2.79,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-24",
+    "gas_kwh": 37.118,
+    "gas_cost_gbp": 2.02,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-25",
+    "gas_kwh": 53.949,
+    "gas_cost_gbp": 2.94,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-26",
+    "gas_kwh": 65.237,
+    "gas_cost_gbp": 3.56,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-27",
+    "gas_kwh": 40.585,
+    "gas_cost_gbp": 2.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-28",
+    "gas_kwh": 30.24,
+    "gas_cost_gbp": 1.65,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-29",
+    "gas_kwh": 46.263,
+    "gas_cost_gbp": 2.52,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-11-30",
+    "gas_kwh": 46.846,
+    "gas_cost_gbp": 2.56,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-01",
+    "gas_kwh": 39.295,
+    "gas_cost_gbp": 2.14,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-02",
+    "gas_kwh": 45.545,
+    "gas_cost_gbp": 2.48,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-03",
+    "gas_kwh": 50.022,
+    "gas_cost_gbp": 2.73,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-04",
+    "gas_kwh": 49.371,
+    "gas_cost_gbp": 2.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-05",
+    "gas_kwh": 58.897,
+    "gas_cost_gbp": 3.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-06",
+    "gas_kwh": 46.341,
+    "gas_cost_gbp": 2.53,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-07",
+    "gas_kwh": 34.56,
+    "gas_cost_gbp": 1.89,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-08",
+    "gas_kwh": 27.468,
+    "gas_cost_gbp": 1.5,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-09",
+    "gas_kwh": 35.973,
+    "gas_cost_gbp": 1.96,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-10",
+    "gas_kwh": 27.446,
+    "gas_cost_gbp": 1.5,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-11",
+    "gas_kwh": 48.799,
+    "gas_cost_gbp": 2.66,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-12",
+    "gas_kwh": 40.675,
+    "gas_cost_gbp": 2.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-13",
+    "gas_kwh": 50.111,
+    "gas_cost_gbp": 2.73,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-14",
+    "gas_kwh": 35.771,
+    "gas_cost_gbp": 1.95,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-15",
+    "gas_kwh": 32.652,
+    "gas_cost_gbp": 1.78,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-16",
+    "gas_kwh": 47.508,
+    "gas_cost_gbp": 2.59,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-17",
+    "gas_kwh": 62.69,
+    "gas_cost_gbp": 3.42,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-18",
+    "gas_kwh": 39.048,
+    "gas_cost_gbp": 2.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-19",
+    "gas_kwh": 38.846,
+    "gas_cost_gbp": 2.12,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-20",
+    "gas_kwh": 62.297,
+    "gas_cost_gbp": 3.4,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-21",
+    "gas_kwh": 50.044,
+    "gas_cost_gbp": 2.73,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-22",
+    "gas_kwh": 39.463,
+    "gas_cost_gbp": 2.15,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-23",
+    "gas_kwh": 41.808,
+    "gas_cost_gbp": 2.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-24",
+    "gas_kwh": 54.992,
+    "gas_cost_gbp": 3.0,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-25",
+    "gas_kwh": 50.919,
+    "gas_cost_gbp": 2.78,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-26",
+    "gas_kwh": 62.162,
+    "gas_cost_gbp": 3.39,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-27",
+    "gas_kwh": 62.656,
+    "gas_cost_gbp": 3.42,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-28",
+    "gas_kwh": 59.75,
+    "gas_cost_gbp": 3.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-29",
+    "gas_kwh": 61.579,
+    "gas_cost_gbp": 3.36,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-30",
+    "gas_kwh": 45.432,
+    "gas_cost_gbp": 2.48,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2025-12-31",
+    "gas_kwh": 77.31,
+    "gas_cost_gbp": 4.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-01",
+    "gas_kwh": 51.379,
+    "gas_cost_gbp": 2.8,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-02",
+    "gas_kwh": 75.739,
+    "gas_cost_gbp": 4.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-03",
+    "gas_kwh": 81.686,
+    "gas_cost_gbp": 4.46,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-04",
+    "gas_kwh": 83.358,
+    "gas_cost_gbp": 4.55,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-05",
+    "gas_kwh": 87.117,
+    "gas_cost_gbp": 4.75,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-06",
+    "gas_kwh": 82.326,
+    "gas_cost_gbp": 4.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-07",
+    "gas_kwh": 64.418,
+    "gas_cost_gbp": 3.51,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-08",
+    "gas_kwh": 64.979,
+    "gas_cost_gbp": 3.54,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-09",
+    "gas_kwh": 65.349,
+    "gas_cost_gbp": 3.57,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-10",
+    "gas_kwh": 71.644,
+    "gas_cost_gbp": 3.91,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-11",
+    "gas_kwh": 79.655,
+    "gas_cost_gbp": 4.35,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-12",
+    "gas_kwh": 46.364,
+    "gas_cost_gbp": 2.53,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-13",
+    "gas_kwh": 48.563,
+    "gas_cost_gbp": 2.65,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-14",
+    "gas_kwh": 67.088,
+    "gas_cost_gbp": 3.66,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-15",
+    "gas_kwh": 60.704,
+    "gas_cost_gbp": 3.31,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-16",
+    "gas_kwh": 65.338,
+    "gas_cost_gbp": 3.56,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-17",
+    "gas_kwh": 59.941,
+    "gas_cost_gbp": 3.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-18",
+    "gas_kwh": 41.932,
+    "gas_cost_gbp": 2.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-19",
+    "gas_kwh": 55.116,
+    "gas_cost_gbp": 3.01,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-20",
+    "gas_kwh": 60.154,
+    "gas_cost_gbp": 3.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-21",
+    "gas_kwh": 56.81,
+    "gas_cost_gbp": 3.1,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-22",
+    "gas_kwh": 50.594,
+    "gas_cost_gbp": 2.76,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-23",
+    "gas_kwh": 58.415,
+    "gas_cost_gbp": 3.19,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-24",
+    "gas_kwh": 65.226,
+    "gas_cost_gbp": 3.56,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-25",
+    "gas_kwh": 54.308,
+    "gas_cost_gbp": 2.96,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-26",
+    "gas_kwh": 70.993,
+    "gas_cost_gbp": 3.87,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-27",
+    "gas_kwh": 83.538,
+    "gas_cost_gbp": 4.56,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-28",
+    "gas_kwh": 48.406,
+    "gas_cost_gbp": 2.64,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-29",
+    "gas_kwh": 85.165,
+    "gas_cost_gbp": 4.65,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-30",
+    "gas_kwh": 86.029,
+    "gas_cost_gbp": 4.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-01-31",
+    "gas_kwh": 58.527,
+    "gas_cost_gbp": 3.19,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-01",
+    "gas_kwh": 39.059,
+    "gas_cost_gbp": 2.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-02",
+    "gas_kwh": 55.811,
+    "gas_cost_gbp": 3.04,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-03",
+    "gas_kwh": 80.306,
+    "gas_cost_gbp": 4.38,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-04",
+    "gas_kwh": 70.847,
+    "gas_cost_gbp": 3.87,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-05",
+    "gas_kwh": 85.883,
+    "gas_cost_gbp": 4.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-06",
+    "gas_kwh": 69.13,
+    "gas_cost_gbp": 3.77,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-07",
+    "gas_kwh": 50.549,
+    "gas_cost_gbp": 2.76,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-08",
+    "gas_kwh": 169.432,
+    "gas_cost_gbp": 9.24,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-09",
+    "gas_kwh": 34.93,
+    "gas_cost_gbp": 1.91,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-10",
+    "gas_kwh": 50.089,
+    "gas_cost_gbp": 2.73,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-11",
+    "gas_kwh": 43.783,
+    "gas_cost_gbp": 2.39,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-12",
+    "gas_kwh": 52.041,
+    "gas_cost_gbp": 2.84,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-13",
+    "gas_kwh": 64.182,
+    "gas_cost_gbp": 3.5,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-14",
+    "gas_kwh": 70.208,
+    "gas_cost_gbp": 3.83,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-15",
+    "gas_kwh": 56.967,
+    "gas_cost_gbp": 3.11,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-16",
+    "gas_kwh": 45.791,
+    "gas_cost_gbp": 2.5,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-17",
+    "gas_kwh": 66.673,
+    "gas_cost_gbp": 3.64,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-18",
+    "gas_kwh": 83.19,
+    "gas_cost_gbp": 4.54,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-19",
+    "gas_kwh": 57.898,
+    "gas_cost_gbp": 3.16,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-20",
+    "gas_kwh": 50.717,
+    "gas_cost_gbp": 2.77,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-21",
+    "gas_kwh": 32.809,
+    "gas_cost_gbp": 1.79,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-22",
+    "gas_kwh": 29.824,
+    "gas_cost_gbp": 1.63,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-23",
+    "gas_kwh": 31.71,
+    "gas_cost_gbp": 1.73,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-24",
+    "gas_kwh": 23.002,
+    "gas_cost_gbp": 1.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-25",
+    "gas_kwh": 31.911,
+    "gas_cost_gbp": 1.74,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-26",
+    "gas_kwh": 33.785,
+    "gas_cost_gbp": 1.84,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-27",
+    "gas_kwh": 24.439,
+    "gas_cost_gbp": 1.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-02-28",
+    "gas_kwh": 46.543,
+    "gas_cost_gbp": 2.54,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-01",
+    "gas_kwh": 45.152,
+    "gas_cost_gbp": 2.46,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-02",
+    "gas_kwh": 33.303,
+    "gas_cost_gbp": 1.82,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-03",
+    "gas_kwh": 30.576,
+    "gas_cost_gbp": 1.67,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-04",
+    "gas_kwh": 22.049,
+    "gas_cost_gbp": 1.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-05",
+    "gas_kwh": 18.177,
+    "gas_cost_gbp": 0.99,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-06",
+    "gas_kwh": 36.669,
+    "gas_cost_gbp": 2.0,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-07",
+    "gas_kwh": 50.493,
+    "gas_cost_gbp": 2.75,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-08",
+    "gas_kwh": 41.617,
+    "gas_cost_gbp": 2.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-09",
+    "gas_kwh": 30.969,
+    "gas_cost_gbp": 1.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-10",
+    "gas_kwh": 42.818,
+    "gas_cost_gbp": 2.34,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-11",
+    "gas_kwh": 19.771,
+    "gas_cost_gbp": 1.08,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-12",
+    "gas_kwh": 40.439,
+    "gas_cost_gbp": 2.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-13",
+    "gas_kwh": 45.331,
+    "gas_cost_gbp": 2.47,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-14",
+    "gas_kwh": 29.477,
+    "gas_cost_gbp": 1.61,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-15",
+    "gas_kwh": 40.888,
+    "gas_cost_gbp": 2.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-16",
+    "gas_kwh": 40.877,
+    "gas_cost_gbp": 2.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-17",
+    "gas_kwh": 20.624,
+    "gas_cost_gbp": 1.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-18",
+    "gas_kwh": 12.848,
+    "gas_cost_gbp": 0.7,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-19",
+    "gas_kwh": 5.184,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-20",
+    "gas_kwh": 10.11,
+    "gas_cost_gbp": 0.55,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-21",
+    "gas_kwh": 19.277,
+    "gas_cost_gbp": 1.05,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-22",
+    "gas_kwh": 22.295,
+    "gas_cost_gbp": 1.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-23",
+    "gas_kwh": 31.047,
+    "gas_cost_gbp": 1.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-24",
+    "gas_kwh": 34.122,
+    "gas_cost_gbp": 1.86,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-25",
+    "gas_kwh": 57.932,
+    "gas_cost_gbp": 3.16,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-26",
+    "gas_kwh": 36.59,
+    "gas_cost_gbp": 2.0,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-27",
+    "gas_kwh": 38.498,
+    "gas_cost_gbp": 2.1,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-28",
+    "gas_kwh": 16.079,
+    "gas_cost_gbp": 0.88,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-29",
+    "gas_kwh": 31.889,
+    "gas_cost_gbp": 1.74,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-30",
+    "gas_kwh": 19.838,
+    "gas_cost_gbp": 1.08,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-03-31",
+    "gas_kwh": 14.463,
+    "gas_cost_gbp": 0.79,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-01",
+    "gas_kwh": 11.681,
+    "gas_cost_gbp": 0.6,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-02",
+    "gas_kwh": 14.677,
+    "gas_cost_gbp": 0.75,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-03",
+    "gas_kwh": 23.945,
+    "gas_cost_gbp": 1.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-04",
+    "gas_kwh": 40.978,
+    "gas_cost_gbp": 2.1,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-05",
+    "gas_kwh": 29.847,
+    "gas_cost_gbp": 1.53,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-06",
+    "gas_kwh": 34.683,
+    "gas_cost_gbp": 1.78,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-07",
+    "gas_kwh": 8.169,
+    "gas_cost_gbp": 0.42,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-08",
+    "gas_kwh": 4.948,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-09",
+    "gas_kwh": 15.215,
+    "gas_cost_gbp": 0.78,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-10",
+    "gas_kwh": 15.877,
+    "gas_cost_gbp": 0.81,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-11",
+    "gas_kwh": 16.023,
+    "gas_cost_gbp": 0.82,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-12",
+    "gas_kwh": 14.677,
+    "gas_cost_gbp": 0.75,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-13",
+    "gas_kwh": 10.334,
+    "gas_cost_gbp": 0.53,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-14",
+    "gas_kwh": 19.591,
+    "gas_cost_gbp": 1.01,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-15",
+    "gas_kwh": 11.445,
+    "gas_cost_gbp": 0.59,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-16",
+    "gas_kwh": 6.856,
+    "gas_cost_gbp": 0.35,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-17",
+    "gas_kwh": 13.532,
+    "gas_cost_gbp": 0.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-18",
+    "gas_kwh": 6.968,
+    "gas_cost_gbp": 0.36,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-19",
+    "gas_kwh": 10.693,
+    "gas_cost_gbp": 0.55,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-20",
+    "gas_kwh": 4.668,
+    "gas_cost_gbp": 0.24,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-21",
+    "gas_kwh": 11.939,
+    "gas_cost_gbp": 0.61,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-22",
+    "gas_kwh": 11.546,
+    "gas_cost_gbp": 0.59,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-23",
+    "gas_kwh": 12.758,
+    "gas_cost_gbp": 0.65,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-24",
+    "gas_kwh": 6.889,
+    "gas_cost_gbp": 0.35,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-25",
+    "gas_kwh": 12.432,
+    "gas_cost_gbp": 0.64,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-26",
+    "gas_kwh": 5.88,
+    "gas_cost_gbp": 0.3,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-27",
+    "gas_kwh": 8.225,
+    "gas_cost_gbp": 0.42,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-28",
+    "gas_kwh": 9.336,
+    "gas_cost_gbp": 0.48,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-29",
+    "gas_kwh": 12.32,
+    "gas_cost_gbp": 0.63,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-04-30",
+    "gas_kwh": 6.317,
+    "gas_cost_gbp": 0.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-01",
+    "gas_kwh": 7.54,
+    "gas_cost_gbp": 0.39,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-02",
+    "gas_kwh": 6.542,
+    "gas_cost_gbp": 0.34,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-03",
+    "gas_kwh": 8.797,
+    "gas_cost_gbp": 0.45,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-04",
+    "gas_kwh": 4.971,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-05",
+    "gas_kwh": 7.473,
+    "gas_cost_gbp": 0.38,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-06",
+    "gas_kwh": 15.507,
+    "gas_cost_gbp": 0.8,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-07",
+    "gas_kwh": 13.173,
+    "gas_cost_gbp": 0.68,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-08",
+    "gas_kwh": 13.016,
+    "gas_cost_gbp": 0.67,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-09",
+    "gas_kwh": 8.763,
+    "gas_cost_gbp": 0.45,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-10",
+    "gas_kwh": 5.633,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-11",
+    "gas_kwh": 7.866,
+    "gas_cost_gbp": 0.4,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-12",
+    "gas_kwh": 9.616,
+    "gas_cost_gbp": 0.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-13",
+    "gas_kwh": 13.409,
+    "gas_cost_gbp": 0.69,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-14",
+    "gas_kwh": 6.979,
+    "gas_cost_gbp": 0.36,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-15",
+    "gas_kwh": 7.013,
+    "gas_cost_gbp": 0.36,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-16",
+    "gas_kwh": 12.937,
+    "gas_cost_gbp": 0.66,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-17",
+    "gas_kwh": 12.533,
+    "gas_cost_gbp": 0.64,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-18",
+    "gas_kwh": 6.216,
+    "gas_cost_gbp": 0.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-19",
+    "gas_kwh": 9.47,
+    "gas_cost_gbp": 0.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-20",
+    "gas_kwh": 7.776,
+    "gas_cost_gbp": 0.4,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-21",
+    "gas_kwh": 5.262,
+    "gas_cost_gbp": 0.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-22",
+    "gas_kwh": 6.429,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-23",
+    "gas_kwh": 5.117,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-24",
+    "gas_kwh": 2.525,
+    "gas_cost_gbp": 0.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-25",
+    "gas_kwh": 4.522,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-26",
+    "gas_kwh": 5.554,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-27",
+    "gas_kwh": 5.868,
+    "gas_cost_gbp": 0.3,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-28",
+    "gas_kwh": 3.4,
+    "gas_cost_gbp": 0.17,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-29",
+    "gas_kwh": 7.215,
+    "gas_cost_gbp": 0.37,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-30",
+    "gas_kwh": 3.882,
+    "gas_cost_gbp": 0.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-05-31",
+    "gas_kwh": 5.229,
+    "gas_cost_gbp": 0.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-01",
+    "gas_kwh": 5.61,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-02",
+    "gas_kwh": 4.365,
+    "gas_cost_gbp": 0.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-03",
+    "gas_kwh": 9.897,
+    "gas_cost_gbp": 0.51,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-04",
+    "gas_kwh": 4.017,
+    "gas_cost_gbp": 0.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-05",
+    "gas_kwh": 6.104,
+    "gas_cost_gbp": 0.31,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-06",
+    "gas_kwh": 5.554,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-07",
+    "gas_kwh": 7.417,
+    "gas_cost_gbp": 0.38,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-08",
+    "gas_kwh": 5.453,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-09",
+    "gas_kwh": 3.299,
+    "gas_cost_gbp": 0.17,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-10",
+    "gas_kwh": 6.115,
+    "gas_cost_gbp": 0.31,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-11",
+    "gas_kwh": 8.337,
+    "gas_cost_gbp": 0.43,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-12",
+    "gas_kwh": 5.835,
+    "gas_cost_gbp": 0.3,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-13",
+    "gas_kwh": 10.301,
+    "gas_cost_gbp": 0.53,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-14",
+    "gas_kwh": 10.042,
+    "gas_cost_gbp": 0.52,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-15",
+    "gas_kwh": 6.452,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-16",
+    "gas_kwh": 6.418,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-17",
+    "gas_kwh": 5.251,
+    "gas_cost_gbp": 0.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-18",
+    "gas_kwh": 4.634,
+    "gas_cost_gbp": 0.24,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-19",
+    "gas_kwh": 5.767,
+    "gas_cost_gbp": 0.3,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-20",
+    "gas_kwh": 6.474,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-21",
+    "gas_kwh": 3.265,
+    "gas_cost_gbp": 0.17,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-22",
+    "gas_kwh": 5.723,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-23",
+    "gas_kwh": 5.408,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-24",
+    "gas_kwh": 4.365,
+    "gas_cost_gbp": 0.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-25",
+    "gas_kwh": 3.31,
+    "gas_cost_gbp": 0.17,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-26",
+    "gas_kwh": 2.805,
+    "gas_cost_gbp": 0.14,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-27",
+    "gas_kwh": 2.581,
+    "gas_cost_gbp": 0.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-28",
+    "gas_kwh": 2.166,
+    "gas_cost_gbp": 0.11,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-29",
+    "gas_kwh": 6.407,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-06-30",
+    "gas_kwh": 5.767,
+    "gas_cost_gbp": 0.3,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-01",
+    "gas_kwh": 7.787,
+    "gas_cost_gbp": 0.4,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-02",
+    "gas_kwh": 5.083,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-03",
+    "gas_kwh": 6.34,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-04",
+    "gas_kwh": 7.473,
+    "gas_cost_gbp": 0.38,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-05",
+    "gas_kwh": 3.815,
+    "gas_cost_gbp": 0.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-06",
+    "gas_kwh": 3.613,
+    "gas_cost_gbp": 0.19,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-07",
+    "gas_kwh": 5.139,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-08",
+    "gas_kwh": 5.543,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-09",
+    "gas_kwh": 3.658,
+    "gas_cost_gbp": 0.19,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-10",
+    "gas_kwh": 3.692,
+    "gas_cost_gbp": 0.19,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-11",
+    "gas_kwh": 5.128,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-12",
+    "gas_kwh": 3.4,
+    "gas_cost_gbp": 0.17,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-13",
+    "gas_kwh": 5.622,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-14",
+    "gas_kwh": 3.007,
+    "gas_cost_gbp": 0.15,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-15",
+    "gas_kwh": 5.633,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-16",
+    "gas_kwh": 4.107,
+    "gas_cost_gbp": 0.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-17",
+    "gas_kwh": 5.049,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-18",
+    "gas_kwh": 5.049,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-19",
+    "gas_kwh": 1.863,
+    "gas_cost_gbp": 0.1,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-20",
+    "gas_kwh": 16.315,
+    "gas_cost_gbp": 0.84,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-21",
+    "gas_kwh": 4.645,
+    "gas_cost_gbp": 0.24,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-22",
+    "gas_kwh": 6.721,
+    "gas_cost_gbp": 0.34,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-23",
+    "gas_kwh": 3.434,
+    "gas_cost_gbp": 0.18,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-24",
+    "gas_kwh": 2.839,
+    "gas_cost_gbp": 0.15,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-25",
+    "gas_kwh": 2.581,
+    "gas_cost_gbp": 0.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-26",
+    "gas_kwh": 4.342,
+    "gas_cost_gbp": 0.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-27",
+    "gas_kwh": 2.929,
+    "gas_cost_gbp": 0.15,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-28",
+    "gas_kwh": 5.33,
+    "gas_cost_gbp": 0.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-29",
+    "gas_kwh": 7.81,
+    "gas_cost_gbp": 0.4,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-30",
+    "gas_kwh": 3.927,
+    "gas_cost_gbp": 0.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-07-31",
+    "gas_kwh": 4.219,
+    "gas_cost_gbp": 0.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-01",
+    "gas_kwh": 5.633,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-02",
+    "gas_kwh": 4.387,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-03",
+    "gas_kwh": 4.443,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-04",
+    "gas_kwh": 6.396,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-05",
+    "gas_kwh": 3.938,
+    "gas_cost_gbp": 0.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-06",
+    "gas_kwh": 7.181,
+    "gas_cost_gbp": 0.37,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-07",
+    "gas_kwh": 9.145,
+    "gas_cost_gbp": 0.47,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-08",
+    "gas_kwh": 2.659,
+    "gas_cost_gbp": 0.14,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-09",
+    "gas_kwh": 2.816,
+    "gas_cost_gbp": 0.14,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-10",
+    "gas_kwh": 5.7,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-11",
+    "gas_kwh": 9.571,
+    "gas_cost_gbp": 0.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-12",
+    "gas_kwh": 2.053,
+    "gas_cost_gbp": 0.11,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-13",
+    "gas_kwh": 6.755,
+    "gas_cost_gbp": 0.35,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-14",
+    "gas_kwh": 4.802,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-15",
+    "gas_kwh": 4.432,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-16",
+    "gas_kwh": 9.291,
+    "gas_cost_gbp": 0.48,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-17",
+    "gas_kwh": 3.422,
+    "gas_cost_gbp": 0.18,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-18",
+    "gas_kwh": 6.003,
+    "gas_cost_gbp": 0.31,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-19",
+    "gas_kwh": 4.791,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-20",
+    "gas_kwh": 6.082,
+    "gas_cost_gbp": 0.31,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-21",
+    "gas_kwh": 3.815,
+    "gas_cost_gbp": 0.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-22",
+    "gas_kwh": 6.474,
+    "gas_cost_gbp": 0.33,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-23",
+    "gas_kwh": 1.189,
+    "gas_cost_gbp": 0.06,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-24",
+    "gas_kwh": 3.276,
+    "gas_cost_gbp": 0.17,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-25",
+    "gas_kwh": 4.96,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-26",
+    "gas_kwh": 6.239,
+    "gas_cost_gbp": 0.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-27",
+    "gas_kwh": 4.915,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-28",
+    "gas_kwh": 6.643,
+    "gas_cost_gbp": 0.34,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-29",
+    "gas_kwh": 5.745,
+    "gas_cost_gbp": 0.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-30",
+    "gas_kwh": 7.451,
+    "gas_cost_gbp": 0.38,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-08-31",
+    "gas_kwh": 5.296,
+    "gas_cost_gbp": 0.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-01",
+    "gas_kwh": 3.815,
+    "gas_cost_gbp": 0.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-02",
+    "gas_kwh": 8.09,
+    "gas_cost_gbp": 0.42,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-03",
+    "gas_kwh": 2.581,
+    "gas_cost_gbp": 0.13,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-04",
+    "gas_kwh": 6.912,
+    "gas_cost_gbp": 0.35,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-05",
+    "gas_kwh": 4.443,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-06",
+    "gas_kwh": 9.627,
+    "gas_cost_gbp": 0.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-07",
+    "gas_kwh": 5.184,
+    "gas_cost_gbp": 0.27,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-08",
+    "gas_kwh": 2.401,
+    "gas_cost_gbp": 0.12,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-09",
+    "gas_kwh": 15.406,
+    "gas_cost_gbp": 0.79,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-10",
+    "gas_kwh": 3.445,
+    "gas_cost_gbp": 0.18,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-11",
+    "gas_kwh": 6.587,
+    "gas_cost_gbp": 0.34,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-12",
+    "gas_kwh": 4.915,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-13",
+    "gas_kwh": 4.421,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-14",
+    "gas_kwh": 4.241,
+    "gas_cost_gbp": 0.22,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-15",
+    "gas_kwh": 4.432,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-16",
+    "gas_kwh": 6.171,
+    "gas_cost_gbp": 0.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-17",
+    "gas_kwh": 4.477,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-18",
+    "gas_kwh": 4.398,
+    "gas_cost_gbp": 0.23,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-19",
+    "gas_kwh": 9.414,
+    "gas_cost_gbp": 0.48,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-20",
+    "gas_kwh": 4.084,
+    "gas_cost_gbp": 0.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-21",
+    "gas_kwh": 3.736,
+    "gas_cost_gbp": 0.19,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-22",
+    "gas_kwh": 6.272,
+    "gas_cost_gbp": 0.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-23",
+    "gas_kwh": 6.62,
+    "gas_cost_gbp": 0.34,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-24",
+    "gas_kwh": 4.993,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-25",
+    "gas_kwh": 3.299,
+    "gas_cost_gbp": 0.17,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-26",
+    "gas_kwh": 3.894,
+    "gas_cost_gbp": 0.2,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-27",
+    "gas_kwh": 7.451,
+    "gas_cost_gbp": 0.38,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-28",
+    "gas_kwh": 4.701,
+    "gas_cost_gbp": 0.24,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-29",
+    "gas_kwh": 6.53,
+    "gas_cost_gbp": 0.34,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-09-30",
+    "gas_kwh": 6.261,
+    "gas_cost_gbp": 0.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-01",
+    "gas_kwh": 4.915,
+    "gas_cost_gbp": 0.25,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-02",
+    "gas_kwh": 4.174,
+    "gas_cost_gbp": 0.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-03",
+    "gas_kwh": 7.652,
+    "gas_cost_gbp": 0.39,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-04",
+    "gas_kwh": 6.845,
+    "gas_cost_gbp": 0.35,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-05",
+    "gas_kwh": 6.328,
+    "gas_cost_gbp": 0.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-06",
+    "gas_kwh": 5.487,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-07",
+    "gas_kwh": 7.911,
+    "gas_cost_gbp": 0.41,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-08",
+    "gas_kwh": 5.094,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-09",
+    "gas_kwh": 9.493,
+    "gas_cost_gbp": 0.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-10",
+    "gas_kwh": 9.538,
+    "gas_cost_gbp": 0.49,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-11",
+    "gas_kwh": 11.512,
+    "gas_cost_gbp": 0.59,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-12",
+    "gas_kwh": 10.615,
+    "gas_cost_gbp": 0.54,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-13",
+    "gas_kwh": 6.014,
+    "gas_cost_gbp": 0.31,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-14",
+    "gas_kwh": 5.453,
+    "gas_cost_gbp": 0.28,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-15",
+    "gas_kwh": 2.289,
+    "gas_cost_gbp": 0.12,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-16",
+    "gas_kwh": 4.982,
+    "gas_cost_gbp": 0.26,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-17",
+    "gas_kwh": 9.672,
+    "gas_cost_gbp": 0.5,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-18",
+    "gas_kwh": 7.495,
+    "gas_cost_gbp": 0.38,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-19",
+    "gas_kwh": 11.423,
+    "gas_cost_gbp": 0.59,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-20",
+    "gas_kwh": 8.954,
+    "gas_cost_gbp": 0.46,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-21",
+    "gas_kwh": 25.404,
+    "gas_cost_gbp": 1.3,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-22",
+    "gas_kwh": 16.449,
+    "gas_cost_gbp": 0.84,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-23",
+    "gas_kwh": 43.031,
+    "gas_cost_gbp": 2.21,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-24",
+    "gas_kwh": 45.264,
+    "gas_cost_gbp": 2.32,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-25",
+    "gas_kwh": 40.013,
+    "gas_cost_gbp": 2.05,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-26",
+    "gas_kwh": 25.168,
+    "gas_cost_gbp": 1.29,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-27",
+    "gas_kwh": 14.026,
+    "gas_cost_gbp": 0.72,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-28",
+    "gas_kwh": 15.271,
+    "gas_cost_gbp": 0.78,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-29",
+    "gas_kwh": 12.085,
+    "gas_cost_gbp": 0.62,
+    "gas_standing_gbp": 0.33
+  },
+  {
+    "date": "2026-10-30",
+    "gas_kwh": 26.391,
+    "gas_cost_gbp": 2.34,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-10-31",
+    "gas_kwh": 25.303,
+    "gas_cost_gbp": 2.24,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-01",
+    "gas_kwh": 28.792,
+    "gas_cost_gbp": 2.55,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-02",
+    "gas_kwh": 30.7,
+    "gas_cost_gbp": 2.72,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-03",
+    "gas_kwh": 24.876,
+    "gas_cost_gbp": 2.2,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-04",
+    "gas_kwh": 27.704,
+    "gas_cost_gbp": 2.45,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-05",
+    "gas_kwh": 27.008,
+    "gas_cost_gbp": 2.39,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-06",
+    "gas_kwh": 26.548,
+    "gas_cost_gbp": 2.35,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-07",
+    "gas_kwh": 32.102,
+    "gas_cost_gbp": 2.84,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-08",
+    "gas_kwh": 33.651,
+    "gas_cost_gbp": 2.98,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-09",
+    "gas_kwh": 32.181,
+    "gas_cost_gbp": 2.85,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-10",
+    "gas_kwh": 41.303,
+    "gas_cost_gbp": 3.66,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-11",
+    "gas_kwh": 37.623,
+    "gas_cost_gbp": 3.33,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-12",
+    "gas_kwh": 46.88,
+    "gas_cost_gbp": 4.15,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-13",
+    "gas_kwh": 56.182,
+    "gas_cost_gbp": 4.97,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-14",
+    "gas_kwh": 58.291,
+    "gas_cost_gbp": 5.16,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-15",
+    "gas_kwh": 52.703,
+    "gas_cost_gbp": 4.67,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-16",
+    "gas_kwh": 56.675,
+    "gas_cost_gbp": 5.02,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-17",
+    "gas_kwh": 63.206,
+    "gas_cost_gbp": 5.6,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-18",
+    "gas_kwh": 40.54,
+    "gas_cost_gbp": 3.59,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-19",
+    "gas_kwh": 34.346,
+    "gas_cost_gbp": 3.04,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-20",
+    "gas_kwh": 43.042,
+    "gas_cost_gbp": 3.81,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-21",
+    "gas_kwh": 68.412,
+    "gas_cost_gbp": 6.06,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-22",
+    "gas_kwh": 52.973,
+    "gas_cost_gbp": 4.69,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-23",
+    "gas_kwh": 54.252,
+    "gas_cost_gbp": 4.8,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-24",
+    "gas_kwh": 65.36,
+    "gas_cost_gbp": 5.79,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-25",
+    "gas_kwh": 52.041,
+    "gas_cost_gbp": 4.61,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-26",
+    "gas_kwh": 75.549,
+    "gas_cost_gbp": 6.69,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-27",
+    "gas_kwh": 62.746,
+    "gas_cost_gbp": 5.55,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-28",
+    "gas_kwh": 55.396,
+    "gas_cost_gbp": 4.9,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-29",
+    "gas_kwh": 43.345,
+    "gas_cost_gbp": 3.84,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-11-30",
+    "gas_kwh": 47.239,
+    "gas_cost_gbp": 4.18,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-01",
+    "gas_kwh": 22.643,
+    "gas_cost_gbp": 2.0,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-02",
+    "gas_kwh": 30.273,
+    "gas_cost_gbp": 2.68,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-03",
+    "gas_kwh": 54.532,
+    "gas_cost_gbp": 4.83,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-04",
+    "gas_kwh": 46.7,
+    "gas_cost_gbp": 4.13,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-05",
+    "gas_kwh": 30.318,
+    "gas_cost_gbp": 2.68,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-06",
+    "gas_kwh": 33.74,
+    "gas_cost_gbp": 2.99,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-07",
+    "gas_kwh": 34.582,
+    "gas_cost_gbp": 3.06,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-08",
+    "gas_kwh": 35.424,
+    "gas_cost_gbp": 3.14,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-09",
+    "gas_kwh": 28.096,
+    "gas_cost_gbp": 2.49,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-10",
+    "gas_kwh": 28.096,
+    "gas_cost_gbp": 2.49,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-11",
+    "gas_kwh": 57.921,
+    "gas_cost_gbp": 5.13,
+    "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-12",
+    "gas_kwh": 65.742,
+    "gas_cost_gbp": 5.82,
+    "gas_standing_gbp": 0.29
+  }
+]
