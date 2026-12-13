@@ -116,6 +116,16 @@ h2 { font-size: 19px; margin: 0 0 4px; }
 .note:empty { display: none; }
 .progress { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 10px; }
 .progress span { display: block; height: 100%; background: var(--battery); border-radius: 999px; }
+.cmp-pickers { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 10px; font-size: 14px; color: var(--text-2); }
+.cmp-pickers select {
+  margin-left: 6px; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit;
+}
+.cmp td:nth-child(n+2), .cmp th:nth-child(n+2) { text-align: right; }
+.cmp td:first-child { color: var(--text-2); }
+.cmp tr.strong td { font-weight: 650; color: var(--text); }
+.cmp tr.strong td.good { color: var(--good); }
+.cmp tr.strong td.bad { color: var(--bad); }
 .row-title { font-size: 15px; color: var(--text-2); font-weight: 600; margin: 18px 0 8px; }
 .good { color: var(--good); }
 .bad { color: var(--bad); }
@@ -181,6 +191,7 @@ dialog p { margin: 4px 0; color: var(--text-2); }
   <div class="nav">
     <button class="btn" id="btn-table" type="button" aria-expanded="false">Data</button>
     <button class="btn" id="btn-csv" type="button">Download CSV</button>
+    <a class="btn" href="#compare">Compare</a>
     <a class="btn" href="#heat-pump">Heat pump case</a>
     <button class="btn" id="btn-about" type="button">About</button>
   </div>
@@ -208,7 +219,7 @@ dialog p { margin: 4px 0; color: var(--text-2); }
     </div>
     <div class="legend" id="benefit-legend">
       <span><i style="background:var(--solar)"></i>Solar, export included</span>
-      <span><i style="background:var(--battery)"></i>Battery</span>
+      <span><i style="background:var(--battery)"></i>Battery, Charge Pack included</span>
     </div>
     <div class="chart small"><canvas id="chart-benefit" aria-label="Daily benefit from solar and battery" role="img"></canvas></div>
   </section>
@@ -260,7 +271,7 @@ dialog p { margin: 4px 0; color: var(--text-2); }
     <div class="card-head">
       <div>
         <h2>Running total</h2>
-        <p>What electricity has cost after export earnings, adding up through the period.</p>
+        <p>What electricity has cost after export earnings and Octopus rewards, adding up through the period.</p>
       </div>
     </div>
     <div class="chart small"><canvas id="chart-cumulative" aria-label="Cumulative net electricity cost" role="img"></canvas></div>
@@ -276,6 +287,39 @@ dialog p { margin: 4px 0; color: var(--text-2); }
     <div class="progress" aria-hidden="true"><span id="roi-bar"></span></div>
     <div class="tiles" id="roi-tiles" style="margin-top:12px"></div>
     <p class="note" id="roi-note" style="margin-top:4px"></p>
+  </section>
+
+  <section class="card" id="compare">
+    <div class="card-head">
+      <div>
+        <h2>Compare</h2>
+        <p>Any two months or periods side by side.</p>
+      </div>
+    </div>
+    <div class="chip-row" id="cmp-presets" style="margin:6px 0 12px"></div>
+    <div class="cmp-pickers">
+      <label>First <select id="cmp-a"></select></label>
+      <label>Second <select id="cmp-b"></select></label>
+      <div class="chip-row" role="group" aria-label="Show as">
+        <button class="chip" type="button" data-mode="day">Per day</button>
+        <button class="chip" type="button" data-mode="total">Totals</button>
+      </div>
+    </div>
+    <div class="table-wrap" style="max-height:none"><table id="cmp-table" class="cmp"></table></div>
+    <p class="note" id="cmp-note" style="margin-top:8px"></p>
+
+    <h3 style="font-size:15px;margin:22px 0 4px">Month by month, year on year</h3>
+    <div class="cmp-pickers" style="margin-bottom:4px">
+      <label>Show <select id="yoy-metric">
+        <option value="total">Total energy cost</option>
+        <option value="net">Net electricity</option>
+        <option value="gas">Gas cost</option>
+        <option value="import_kwh">Electricity imported (kWh)</option>
+        <option value="gas_kwh">Gas used (kWh)</option>
+      </select></label>
+    </div>
+    <div class="legend" id="yoy-legend"></div>
+    <div class="chart small"><canvas id="chart-yoy" aria-label="Monthly figures compared year on year" role="img"></canvas></div>
   </section>
 
   <section class="card hidden" id="table-card">
@@ -354,6 +398,12 @@ dialog p { margin: 4px 0; color: var(--text-2); }
   <h3>Battery return on investment</h3>
   <p>The battery's share of the benefit, added up since it was fitted, against the £4,570 it cost. The panels came with the house, so they are not in it. It uses everything on record, whatever period is selected above.</p>
 
+  <h3>Octopus rewards</h3>
+  <p>Charge Pack and Weekend Happy Hour credits are read from the Octopus account and counted on the day they were posted. Charge Pack is Octopus paying to use the battery, so it counts towards the battery's benefit and its payback. Happy Hours are free electricity open to any smart meter customer, so they lower the bill but are not counted as a battery saving.</p>
+
+  <h3>Compare</h3>
+  <p>Pick any two months, calendar years or stages: before the EV, with the EV but before the batteries, and since the batteries. Per day divides each figure by the number of days, so a part month or a short stage can be set against a full one. Different seasons will always differ on gas and solar, whatever else changed.</p>
+
   <h3>The car</h3>
   <p>The Tesla charger is wired outside the inverter, so the inverter never sees it. In each half hour, the car's charging is what Octopus measured coming in minus what the inverter drew from the grid. It costs the same with or without solar and the battery, so it is left out of the savings and shown on its own. Intelligent Octopus Go bills car charging at the night rate whenever it happens, so it is priced that way.</p>
 
@@ -412,22 +462,30 @@ let currentRange = "30";
 
 async function load() {
   const optional = (url) => fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  const [money, gas, alpha] = await Promise.all([
+  const [money, gas, alpha, credits] = await Promise.all([
     fetch("data/octopus_money.json", { cache: "no-store" }).then((r) => r.json()),
     optional("data/octopus_gas.json"),
-    optional("data/alpha_daily.json")
+    optional("data/alpha_daily.json"),
+    optional("data/octopus_credits.json")
   ]);
+  const creditByDate = {};
+  credits.forEach((c) => (creditByDate[c.date] = c));
   gas.forEach((g) => (GAS_BY_DATE[g.date] = g));
   const alphaByDate = {};
   alpha.forEach((a) => (alphaByDate[a.date] = a));
   DAYS = money.map((d) => {
     const g = GAS_BY_DATE[d.date] || { gas_kwh: 0, gas_cost_gbp: 0, gas_standing_gbp: 0 };
     const a = alphaByDate[d.date];
-    const row = { ...d, ...g, date: d.date, hasKit: false };
+    const c = creditByDate[d.date] || {};
+    const row = { ...d, ...g, date: d.date, hasKit: false,
+      charge_pack_gbp: c.charge_pack || 0, happy_hour_gbp: c.happy_hour || 0 };
+    row.rewards_gbp = +(row.charge_pack_gbp + row.happy_hour_gbp).toFixed(2);
     if (a && d.no_solar_cost_gbp !== undefined) {
       Object.assign(row, a, { hasKit: true });
       row.saved_gbp = +(d.no_solar_cost_gbp - d.house_import_cost_gbp).toFixed(2);
       row.benefit_gbp = +(row.saved_gbp + d.export_earned_gbp).toFixed(2);
+      // Charge Pack pays for the battery's flexibility, so it counts as battery benefit
+      row.benefit_gbp = +(row.benefit_gbp + row.charge_pack_gbp).toFixed(2);
       if (d.panels_only_net_gbp !== undefined) {
         row.solar_benefit_gbp = +(d.no_solar_cost_gbp - d.panels_only_net_gbp).toFixed(2);
         row.battery_benefit_gbp = +(row.benefit_gbp - row.solar_benefit_gbp).toFixed(2);
@@ -441,6 +499,7 @@ async function load() {
   render();
   renderHeatPump();
   renderRoi();
+  renderCompare();
   $("foot").textContent = `Data to ${fmtDate(DAYS[DAYS.length - 1].date)}. Figures include VAT.`;
 }
 
@@ -518,14 +577,16 @@ function render() {
   const t = {
     impK: sum(rows, "import_kwh"), impC: sum(rows, "import_cost_gbp"), std: sum(rows, "standing_charge_gbp"),
     expK: sum(rows, "export_kwh"), expE: sum(rows, "export_earned_gbp"),
-    gasK: sum(rows, "gas_kwh"), gasC: sum(rows, "gas_cost_gbp"), gasS: sum(rows, "gas_standing_gbp")
+    gasK: sum(rows, "gas_kwh"), gasC: sum(rows, "gas_cost_gbp"), gasS: sum(rows, "gas_standing_gbp"),
+    cp: sum(rows, "charge_pack_gbp"), hh: sum(rows, "happy_hour_gbp")
   };
-  const paid = t.impC + t.std, net = paid - t.expE, gas = t.gasC + t.gasS, total = net + gas;
+  const paid = t.impC + t.std, net = paid - t.expE - t.cp - t.hh, gas = t.gasC + t.gasS, total = net + gas;
   const perDay = (v) => gbp(v / rows.length) + " a day";
 
   tiles("tiles", [
     { k: "Electricity paid", v: gbp(paid), s: `${gbp(t.impC)} energy + ${gbp(t.std)} standing, car included` },
-    { k: "Net electricity", v: gbp(net), s: `After ${gbp(t.expE)} export · ${perDay(net)}` },
+    { k: "Octopus rewards", v: gbp(t.cp + t.hh), s: `Charge Pack ${gbp(t.cp)} · Happy Hours ${gbp(t.hh)}`, cls: "good" },
+    { k: "Net electricity", v: gbp(net), s: `After export and rewards · ${perDay(net)}` },
     { k: "Gas", v: gbp(gas), s: `${kwh(t.gasK)} · ${gbp(t.gasS)} of it standing charge` },
     { k: "Total energy cost", v: gbp(total), s: perDay(total), hero: true },
     { k: "Average import price", v: pence(t.impK ? t.impC / t.impK * 100 : 0), s: `${kwh(t.impK)} bought from the grid` }
@@ -537,13 +598,15 @@ function render() {
   if (kit.length) {
     const k = (key) => sum(kit, key);
     const would = k("no_solar_cost_gbp"), actual = k("house_import_cost_gbp"), exp = k("export_earned_gbp");
-    const saved = would - actual, benefit = saved + exp;
+    const cp = k("charge_pack_gbp");
+    const saved = would - actual, benefit = saved + exp + cp;
     tiles("tiles-save", [
       { k: "Would have paid", v: gbp(would), s: "No panels, no battery" },
       { k: "Saved on bills", v: gbp(saved), s: "Against the bill on the left", cls: saved >= 0 ? "good" : "bad" },
       { k: "Actually paid", v: gbp(actual), s: "Before export and standing charge" },
       { k: "Earned from export", v: gbp(exp), s: `${kwh(k("export_kwh"))} at ${pence(k("export_kwh") ? exp / k("export_kwh") * 100 : 0)}`, cls: "good" },
-      { k: "Total benefit", v: gbp(benefit), s: `A lower bill plus export, ${gbp(benefit / kit.length)} a day`, hero: true }
+      { k: "Charge Pack", v: gbp(cp), s: "Octopus paying to use the battery", cls: "good" },
+      { k: "Total benefit", v: gbp(benefit), s: `Lower bill, export and Charge Pack, ${gbp(benefit / kit.length)} a day`, hero: true }
     ]);
     const best = kit.reduce((b, r) => (r.solar_kwh > b.solar_kwh ? r : b), kit[0]);
     const house = k("house_kwh"), bought = k("grid_import_kwh");
@@ -621,7 +684,7 @@ function render() {
   let run = 0;
   const cumLabels = [], cum = [];
   rows.forEach((r) => {
-    run += r.import_cost_gbp + r.standing_charge_gbp - r.export_earned_gbp;
+    run += r.import_cost_gbp + r.standing_charge_gbp - r.export_earned_gbp - r.rewards_gbp;
     cumLabels.push(shortDate(r.date) + (monthly ? " " + r.date.slice(2, 4) : ""));
     cum.push(+run.toFixed(2));
   });
@@ -728,6 +791,7 @@ function drawLine(id, labels, data, markers) {
 const COLS = [
   ["date", "Date"], ["import_kwh", "Imported kWh"], ["import_cost_gbp", "Import £"],
   ["standing_charge_gbp", "Standing £"], ["export_kwh", "Exported kWh"], ["export_earned_gbp", "Export £"],
+  ["charge_pack_gbp", "Charge Pack £"], ["happy_hour_gbp", "Happy Hours £"],
   ["solar_kwh", "Solar kWh"], ["house_kwh", "House kWh"], ["ev_kwh", "Car kWh"],
   ["no_solar_cost_gbp", "Would have paid £"], ["solar_benefit_gbp", "Solar benefit £"],
   ["battery_benefit_gbp", "Battery benefit £"], ["benefit_gbp", "Total benefit £"],
@@ -873,6 +937,141 @@ function renderRoi() {
   $("roi-note").textContent = kit.length < 365
     ? `The yearly figure is scaled up from ${kit.length} days, all since ${fmtDate(kit[0].date)}. The battery mostly earns by charging on the night rate, which works in any season, but summer also lets it store spare solar, so expect this to move once a full year is in.`
     : "The yearly figure is the average over everything on record.";
+}
+
+// ---------------------------------------------------------------
+// Compare any two periods
+// ---------------------------------------------------------------
+const PHASES = () => {
+  const first = DAYS[0].date, last = DAYS[DAYS.length - 1].date;
+  const ev = EVENTS[1].date, batt = EVENTS[2].date;
+  return [
+    { key: "p-before-ev", label: `Before the EV (${shortDate(first)} – ${shortDate(addDays(ev, -1))} ${addDays(ev, -1).slice(0, 4)})`, from: first, to: addDays(ev, -1) },
+    { key: "p-ev", label: `EV, before batteries (${shortDate(ev)} – ${shortDate(addDays(batt, -1))})`, from: ev, to: addDays(batt, -1) },
+    { key: "p-batt", label: `Since batteries (${shortDate(batt)} onwards)`, from: batt, to: last }
+  ];
+};
+
+function periodRows(key) {
+  const ph = PHASES().find((p) => p.key === key);
+  const spec = ph || rangeSpec(key);
+  return DAYS.filter((d) => d.date >= spec.from && d.date <= spec.to);
+}
+
+const CMP_METRICS = [
+  { label: "Days", kind: "days", get: (r) => r.length, total: true },
+  { label: "Electricity imported", kind: "kwh", get: (r) => sum(r, "import_kwh") },
+  { label: "Electricity exported", kind: "kwh", get: (r) => sum(r, "export_kwh") },
+  { label: "Electricity paid", kind: "gbp", better: "lower", get: (r) => sum(r, "import_cost_gbp") + sum(r, "standing_charge_gbp") },
+  { label: "Export earnings", kind: "gbp", better: "higher", get: (r) => sum(r, "export_earned_gbp") },
+  { label: "Octopus rewards", kind: "gbp", better: "higher", get: (r) => sum(r, "rewards_gbp") },
+  { label: "Net electricity", kind: "gbp", better: "lower", strong: true, get: (r) => sum(r, "import_cost_gbp") + sum(r, "standing_charge_gbp") - sum(r, "export_earned_gbp") - sum(r, "rewards_gbp") },
+  { label: "Gas used", kind: "kwh", get: (r) => sum(r, "gas_kwh") },
+  { label: "Gas cost", kind: "gbp", better: "lower", get: (r) => sum(r, "gas_cost_gbp") + sum(r, "gas_standing_gbp") },
+  { label: "Total energy cost", kind: "gbp", better: "lower", strong: true, get: (r) => sum(r, "import_cost_gbp") + sum(r, "standing_charge_gbp") - sum(r, "export_earned_gbp") - sum(r, "rewards_gbp") + sum(r, "gas_cost_gbp") + sum(r, "gas_standing_gbp") },
+  { label: "Average import price", kind: "p", total: true, better: "lower", get: (r) => (sum(r, "import_kwh") ? sum(r, "import_cost_gbp") / sum(r, "import_kwh") * 100 : 0) }
+];
+
+let cmpMode = "day";
+
+function renderCompare() {
+  const a = $("cmp-a"), b = $("cmp-b");
+  const months = [...new Set(DAYS.map((d) => d.date.slice(0, 7)))].reverse();
+  const years = [...new Set(DAYS.map((d) => d.date.slice(0, 4)))].reverse();
+  const opts =
+    `<optgroup label="Stages">${PHASES().map((p) => `<option value="${p.key}">${p.label}</option>`).join("")}</optgroup>` +
+    `<optgroup label="Months">${months.map((m) => { const [y, mm] = m.split("-").map(Number); return `<option value="m-${m}">${LONG_MONTHS[mm - 1]} ${y}</option>`; }).join("")}</optgroup>` +
+    `<optgroup label="Calendar years">${years.map((y) => `<option value="cy-${y}">${y}</option>`).join("")}</optgroup>`;
+  a.innerHTML = opts; b.innerHTML = opts;
+
+  // Presets
+  const latestFull = months.find((m) => m !== DAYS[DAYS.length - 1].date.slice(0, 7)) || months[0];
+  const [ly, lm] = latestFull.split("-");
+  const yearBefore = `${Number(ly) - 1}-${lm}`;
+  const prevMonth = months[months.indexOf(latestFull) + 1];
+  const presets = [];
+  if (months.includes(yearBefore)) presets.push([`${monthLabel(latestFull)} vs a year earlier`, "m-" + yearBefore, "m-" + latestFull]);
+  if (prevMonth) presets.push([`${monthLabel(latestFull)} vs ${monthLabel(prevMonth)}`, "m-" + prevMonth, "m-" + latestFull]);
+  presets.push(["Before vs after the EV", "p-before-ev", "p-ev"]);
+  presets.push(["Before vs after batteries", "p-ev", "p-batt"]);
+  $("cmp-presets").innerHTML = presets.map(([t, x, y]) => `<button class="chip" type="button" data-a="${x}" data-b="${y}">${t}</button>`).join("");
+  $("cmp-presets").querySelectorAll("button").forEach((btn) => btn.addEventListener("click", () => {
+    a.value = btn.dataset.a; b.value = btn.dataset.b; drawCompare();
+  }));
+  document.querySelectorAll("[data-mode]").forEach((btn) => btn.addEventListener("click", () => { cmpMode = btn.dataset.mode; drawCompare(); }));
+
+  const p = new URLSearchParams(location.search);
+  a.value = p.get("a") || presets[0][1];
+  b.value = p.get("b") || presets[0][2];
+  a.onchange = b.onchange = drawCompare;
+  $("yoy-metric").onchange = drawYoy;
+  drawCompare();
+  drawYoy();
+}
+
+function fmtMetric(kind, v) {
+  if (kind === "gbp") return gbp(v);
+  if (kind === "kwh") return (cmpMode === "day" ? v.toFixed(1) : Math.round(v).toLocaleString("en-GB")) + " kWh";
+  if (kind === "p") return pence(v);
+  return String(v);
+}
+
+function drawCompare() {
+  document.querySelectorAll("[data-mode]").forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.mode === cmpMode)));
+  const A = periodRows($("cmp-a").value), B = periodRows($("cmp-b").value);
+  const nameA = $("cmp-a").selectedOptions[0]?.textContent || "", nameB = $("cmp-b").selectedOptions[0]?.textContent || "";
+  const p = new URLSearchParams(location.search); p.set("a", $("cmp-a").value); p.set("b", $("cmp-b").value);
+  history.replaceState(null, "", "?" + p.toString() + location.hash);
+  if (!A.length || !B.length) { $("cmp-table").innerHTML = "<tbody><tr><td>No data for one of these periods.</td></tr></tbody>"; return; }
+  const short = (s) => s.replace(/ \(.*\)$/, "");
+  let html = `<thead><tr><th></th><th>${short(nameA)}</th><th>${short(nameB)}</th><th>Change</th></tr></thead><tbody>`;
+  CMP_METRICS.forEach((m) => {
+    const per = cmpMode === "day" && !m.total;
+    const va = m.get(A) / (per ? A.length : 1), vb = m.get(B) / (per ? B.length : 1);
+    const diff = vb - va;
+    const pct = va ? (diff / Math.abs(va)) * 100 : 0;
+    let cls = "";
+    if (m.better && Math.abs(diff) > 0.005) cls = (diff < 0) === (m.better === "lower") ? "good" : "bad";
+    const sign = diff > 0 ? "+" : diff < 0 ? "−" : "";
+    const change = m.kind === "days" ? `${sign}${Math.abs(diff)}`
+      : m.kind === "gbp" ? `${sign}${gbp(Math.abs(diff)).replace("−", "")}`
+      : m.kind === "p" ? `${sign}${Math.abs(diff).toFixed(1)}p`
+      : `${sign}${fmtMetric(m.kind, Math.abs(diff))}`;
+    const pctText = m.kind !== "days" && va && isFinite(pct) ? ` <small>(${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct).toFixed(0)}%)</small>` : "";
+    html += `<tr class="${m.strong ? "strong" : ""}"><td>${m.label}${per ? " a day" : ""}</td><td>${fmtMetric(m.kind, va)}</td><td>${fmtMetric(m.kind, vb)}</td><td class="${cls}">${change}${pctText}</td></tr>`;
+  });
+  $("cmp-table").innerHTML = html + "</tbody>";
+  const seasons = (rows) => new Set(rows.map((r) => Math.floor(((Number(r.date.slice(5, 7)) % 12)) / 3)));
+  const sa = seasons(A), sb = seasons(B);
+  const overlap = [...sa].some((s) => sb.has(s));
+  $("cmp-note").textContent = (cmpMode === "day" ? "Per day evens out periods of different lengths. " : "Totals depend on how many days each period has. ") +
+    (overlap ? "" : "These periods fall in different seasons, so weather and daylight explain part of the difference, especially for gas and solar.");
+}
+
+function drawYoy() {
+  const metric = $("yoy-metric").value;
+  const val = (r) => metric === "total" ? CMP_METRICS[9].get([r])
+    : metric === "net" ? CMP_METRICS[6].get([r])
+    : metric === "gas" ? CMP_METRICS[8].get([r])
+    : r[metric] || 0;
+  const years = [...new Set(DAYS.map((d) => d.date.slice(0, 4)))].sort();
+  const colours = ["--export", "--standing", "--import"];
+  const datasets = years.map((y, i) => {
+    const data = MONTHS.map((_, mi) => {
+      const rows = DAYS.filter((d) => d.date.startsWith(`${y}-${String(mi + 1).padStart(2, "0")}`));
+      return rows.length >= 7 ? +(rows.reduce((a, r) => a + val(r), 0) / rows.length).toFixed(2) : null;
+    });
+    return { label: y, data, backgroundColor: css(colours[i % colours.length]), borderRadius: 4, borderSkipped: "start", categoryPercentage: 0.75, barPercentage: 0.9 };
+  });
+  $("yoy-legend").innerHTML = years.map((y, i) => `<span><i style="background:var(${colours[i % colours.length]})"></i>${y}</span>`).join("") +
+    `<span>Average per day, so part months compare fairly. Months with under a week of data are left out.</span>`;
+  const isMoney = !metric.endsWith("kwh");
+  const fmt = (v) => (isMoney ? gbp(v) : v.toFixed(1) + " kWh");
+  charts["chart-yoy"]?.destroy();
+  const opts = baseOptions(fmt, []);
+  opts.scales.x.stacked = false; opts.scales.y.stacked = false;
+  opts.plugins.tooltip.callbacks.label = (c) => c.parsed.y === null ? null : ` ${c.dataset.label}: ${fmt(c.parsed.y)} a day`;
+  charts["chart-yoy"] = new Chart($("chart-yoy"), { type: "bar", data: { labels: MONTHS, datasets }, options: opts });
 }
 
 // Redraw colours if the system theme changes
