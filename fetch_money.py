@@ -194,9 +194,10 @@ export_pence = defaultdict(float)
 for mp in points:
     is_export = bool(mp.get("is_export"))
     agreements = load_agreements(mp, is_export)
+    readings = load_readings(mp)
     if not is_export:
         import_agreements = agreements
-    readings = load_readings(mp)
+        import_readings = {parse(k): v for k, v in readings.items()}
     kwh_total = export_kwh if is_export else import_kwh
     pence_total = export_pence if is_export else import_pence
     days_seen = set()
@@ -231,9 +232,25 @@ for mp in points:
 # What the house would have paid with no panels and no battery: every
 # half hour of house use (from the AlphaESS inverter) bought from the
 # grid at the import price for that half hour
+#
+# The Tesla charger is outside the inverter, so in each half hour:
+#   car charging = Octopus import minus what the inverter drew from the grid
+# Intelligent Octopus Go bills car charging at the night rate whenever it
+# happens, so that part is priced at the night rate.
 no_solar_pence = defaultdict(float)
-no_solar_days = set()
-CACHE_DIR = ".cache/alpha_halfhour"
+house_import_pence = defaultdict(float)
+ev_kwh = defaultdict(float)
+ev_pence = defaultdict(float)
+alpha_days = set()
+CACHE_DIR = ".cache/alpha_halfhour_v2"
+
+
+def ev_rate(agreement, t):
+    if agreement.get("night"):
+        return agreement["night"].at(t)
+    return unit_rate(agreement, t)
+
+
 if os.path.isdir(CACHE_DIR) and "import_agreements" in globals():
     for name in sorted(os.listdir(CACHE_DIR)):
         day = name[:-5]
@@ -241,18 +258,30 @@ if os.path.isdir(CACHE_DIR) and "import_agreements" in globals():
             halves = json.load(f)
         if not halves:
             continue
-        complete = True
-        for start_text, kwh in halves.items():
-            t = datetime.fromisoformat(start_text)
+        alpha_by_t = {
+            datetime.fromisoformat(k).astimezone(UTC): v for k, v in halves.items()
+        }
+        slots = [t for t in import_readings if t.astimezone(LONDON).date().isoformat() == day]
+        complete = bool(slots)
+        for t in slots:
             agreement = find_agreement(import_agreements, t.astimezone(UTC))
             rate = unit_rate(agreement, t.astimezone(UTC)) if agreement else None
             if rate is None:
                 complete = False
                 break
-            no_solar_pence[day] += kwh * rate
+            octopus = import_readings[t]
+            a = alpha_by_t.get(t.astimezone(UTC), {})
+            inverter_grid = a.get("gridCharge+")
+            car = max(0.0, octopus - inverter_grid) if inverter_grid is not None else 0.0
+            house_part = octopus - car
+            house_import_pence[day] += house_part * rate
+            ev_kwh[day] += car
+            ev_pence[day] += car * ev_rate(agreement, t.astimezone(UTC))
+            no_solar_pence[day] += a.get("load+", 0.0) * rate
         if complete:
-            no_solar_days.add(day)
-    print(f"Days priced with no panels and no battery: {len(no_solar_days)}")
+            alpha_days.add(day)
+    print(f"Days with solar and battery pricing: {len(alpha_days)}")
+    print(f"Car charging found: {round(sum(ev_kwh[d] for d in alpha_days))} kWh")
 
 # Today is incomplete, so leave it out
 today = datetime.now(LONDON).date().isoformat()
@@ -268,7 +297,15 @@ for day in sorted(set(import_kwh) | set(export_kwh)):
         "export_kwh": round(export_kwh[day], 3),
         "export_earned_gbp": round(export_pence[day] / 100, 2),
     }
-    if day in no_solar_days:
+    if day in alpha_days:
+        house_cost = house_import_pence[day] / 100
+        ev_cost = ev_pence[day] / 100
+        # More accurate than the plain half-hour pricing above, because
+        # car charging is priced at the night rate
+        row["import_cost_gbp"] = round(house_cost + ev_cost, 2)
+        row["house_import_cost_gbp"] = round(house_cost, 2)
+        row["ev_kwh"] = round(ev_kwh[day], 2)
+        row["ev_cost_gbp"] = round(ev_cost, 2)
         row["no_solar_cost_gbp"] = round(no_solar_pence[day] / 100, 2)
     rows.append(row)
 
