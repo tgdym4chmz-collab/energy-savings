@@ -31,6 +31,12 @@ jobs:
           OCTOPUS_ACCOUNT_NUMBER: ${{ secrets.OCTOPUS_ACCOUNT_NUMBER }}
         run: python fetch_money.py
 
+      - name: Fetch Octopus gas
+        env:
+          OCTOPUS_API_KEY: ${{ secrets.OCTOPUS_API_KEY }}
+          OCTOPUS_ACCOUNT_NUMBER: ${{ secrets.OCTOPUS_ACCOUNT_NUMBER }}
+        run: python fetch_gas.py
+
       - name: Save results
         run: |
           git config user.name "energy-bot"
