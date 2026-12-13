@@ -19,7 +19,7 @@ LONDON = ZoneInfo("Europe/London")
 FIRST_DAY = date(2026, 8, 1)  # before the install, so nothing is missed
 REFRESH_DAYS = 3  # re-fetch the most recent days, which can still change
 DAILY_FILE = "data/alpha_daily.json"
-CACHE_DIR = ".cache/alpha_halfhour"
+CACHE_DIR = ".cache/alpha_halfhour_v2"
 
 app_id = os.environ["ALPHA_APP_ID"]
 app_secret = os.environ["ALPHA_APP_SECRET"]
@@ -92,11 +92,9 @@ while d <= yesterday:
     fetched += 1
     time.sleep(1)
 
-    if not fields_logged and (energy or power):
+    if not fields_logged and power:
         # Field names only, never values or serials
-        e_keys = sorted(k for k in (energy or {}) if k != "sysSn")
-        p_keys = sorted(k for k in ((power or [{}])[0] or {}) if k != "sysSn")
-        print("Daily energy fields:", e_keys)
+        p_keys = sorted(k for k in power[0] if k != "sysSn")
         print("5-minute power fields:", p_keys)
         fields_logged = True
 
@@ -121,19 +119,34 @@ while d <= yesterday:
             "ev_charger_kwh": round(num(energy, "eChargingPile"), 2),
         }
 
-    # Half-hourly house use from the 5-minute readings (watts)
+    # Half-hourly energy from the 5-minute power readings (watts). Every
+    # numeric field is kept, split into its positive and negative parts.
     if power:
-        halves = defaultdict(float)
+        halves = defaultdict(lambda: defaultdict(float))
         for p in power:
             stamp = p.get("uploadTime")
             if not stamp:
                 continue
             local = datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S").replace(tzinfo=LONDON)
-            slot = local.replace(minute=0 if local.minute < 30 else 30, second=0)
-            watts = num(p, "load") if "load" in p else num(p, "pload")
-            halves[slot.isoformat()] += max(watts, 0) * 5 / 60 / 1000
+            slot = local.replace(minute=0 if local.minute < 30 else 30, second=0).isoformat()
+            for k, v in p.items():
+                if k in ("sysSn", "uploadTime", "cbat"):
+                    continue
+                w = num(p, k)
+                halves[slot][k + "+"] += max(w, 0) * 5 / 60 / 1000
+                halves[slot][k + "-"] += max(-w, 0) * 5 / 60 / 1000
         with open(cache_file, "w") as f:
-            json.dump({k: round(v, 4) for k, v in halves.items()}, f)
+            json.dump({s: {k: round(v, 4) for k, v in f_.items()} for s, f_ in halves.items()}, f)
+
+        # Daily sums per field next to the inverter's own daily totals, so
+        # the field meanings can be checked. Totals only, no serials.
+        if key == (yesterday - timedelta(days=1)).isoformat():
+            sums = defaultdict(float)
+            for f_ in halves.values():
+                for k, v in f_.items():
+                    sums[k] += v
+            print("Check day 5-minute sums (kWh):", {k: round(v, 1) for k, v in sorted(sums.items()) if v > 0.05})
+            print("Check day daily totals (kWh):", {k: round(num(energy, k), 1) for k in ("epv", "eInput", "eOutput", "eCharge", "eDischarge", "eGridCharge")})
 
     d += timedelta(days=1)
 
