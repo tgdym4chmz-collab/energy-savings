@@ -1,0 +1,140 @@
+[
+  {
+    "date": "2026-08-25",
+    "happy_hour": 0.13
+  },
+  {
+    "date": "2026-09-07",
+    "happy_hour": 0.08
+  },
+  {
+    "date": "2026-09-14",
+    "happy_hour": 0.1
+  },
+  {
+    "date": "2026-09-28",
+    "charge_pack": 2.7
+  },
+  {
+    "date": "2026-09-29",
+    "happy_hour": 0.01
+  },
+  {
+    "date": "2026-10-01",
+    "charge_pack": 3.19
+  },
+  {
+    "date": "2026-10-14",
+    "charge_pack": 3.03,
+    "happy_hour": 0.87
+  },
+  {
+    "date": "2026-10-18",
+    "charge_pack": 0.78,
+    "happy_hour": 1.05
+  },
+  {
+    "date": "2026-10-19",
+    "charge_pack": 1.04
+  },
+  {
+    "date": "2026-10-20",
+    "charge_pack": 1.08
+  },
+  {
+    "date": "2026-10-22",
+    "charge_pack": 1.38
+  },
+  {
+    "date": "2026-10-25",
+    "charge_pack": 0.75
+  },
+  {
+    "date": "2026-10-28",
+    "charge_pack": 1.09
+  },
+  {
+    "date": "2026-11-01",
+    "charge_pack": 0.86,
+    "happy_hour": 1.4
+  },
+  {
+    "date": "2026-11-02",
+    "charge_pack": 1.39
+  },
+  {
+    "date": "2026-11-03",
+    "charge_pack": 1.14
+  },
+  {
+    "date": "2026-11-04",
+    "charge_pack": 0.91
+  },
+  {
+    "date": "2026-11-05",
+    "charge_pack": 1.4
+  },
+  {
+    "date": "2026-11-09",
+    "charge_pack": 0.38,
+    "happy_hour": 0.87
+  },
+  {
+    "date": "2026-11-11",
+    "charge_pack": 2.23
+  },
+  {
+    "date": "2026-11-12",
+    "charge_pack": 1.5
+  },
+  {
+    "date": "2026-11-15",
+    "charge_pack": 1.22
+  },
+  {
+    "date": "2026-11-17",
+    "charge_pack": 0.99
+  },
+  {
+    "date": "2026-11-18",
+    "charge_pack": 1.04,
+    "happy_hour": 0.74
+  },
+  {
+    "date": "2026-11-24",
+    "charge_pack": 1.97
+  },
+  {
+    "date": "2026-11-25",
+    "charge_pack": 1.18
+  },
+  {
+    "date": "2026-11-26",
+    "charge_pack": 0.6,
+    "happy_hour": 0.61
+  },
+  {
+    "date": "2026-11-29",
+    "charge_pack": 1.38
+  },
+  {
+    "date": "2026-12-02",
+    "charge_pack": 0.96
+  },
+  {
+    "date": "2026-12-04",
+    "charge_pack": 4.24
+  },
+  {
+    "date": "2026-12-08",
+    "charge_pack": 1.08
+  },
+  {
+    "date": "2026-12-09",
+    "charge_pack": 1.03
+  },
+  {
+    "date": "2026-12-10",
+    "charge_pack": 1.01
+  }
+]
