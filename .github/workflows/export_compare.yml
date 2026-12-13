@@ -2,6 +2,11 @@ name: Compare export tariffs
 
 on:
   workflow_dispatch:
+    inputs:
+      start_date:
+        description: "Start date (YYYY-MM-DD), blank for since the batteries"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -19,4 +24,5 @@ jobs:
         env:
           OCTOPUS_API_KEY: ${{ secrets.OCTOPUS_API_KEY }}
           OCTOPUS_ACCOUNT_NUMBER: ${{ secrets.OCTOPUS_ACCOUNT_NUMBER }}
+          START_DATE: ${{ inputs.start_date }}
         run: python compare_export.py

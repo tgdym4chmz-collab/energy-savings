@@ -67,7 +67,9 @@ current = max(export_mp["agreements"], key=lambda a: a["valid_from"])
 region = current["tariff_code"][-1]
 print(f"Current export tariff: {current['tariff_code'][5:-2]}, region {region}")
 
-start = BATTERY_DAY.astimezone(UTC)
+start = (datetime.fromisoformat(os.environ["START_DATE"]).replace(tzinfo=LONDON)
+         if os.environ.get("START_DATE") else BATTERY_DAY).astimezone(UTC)
+print(f"From {start.astimezone(LONDON).date()}")
 
 # Actual export readings, half hourly
 readings = {}
