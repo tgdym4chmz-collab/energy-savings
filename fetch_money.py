@@ -198,6 +198,8 @@ for mp in points:
     if not is_export:
         import_agreements = agreements
         import_readings = {parse(k): v for k, v in readings.items()}
+    else:
+        export_agreements = agreements
     kwh_total = export_kwh if is_export else import_kwh
     pence_total = export_pence if is_export else import_pence
     days_seen = set()
@@ -238,6 +240,9 @@ for mp in points:
 # Intelligent Octopus Go bills car charging at the night rate whenever it
 # happens, so that part is priced at the night rate.
 no_solar_pence = defaultdict(float)
+# Panels alone, no battery: solar covers the house when it can, the rest is
+# bought at the import rate and any surplus sold at the export rate
+panels_only_pence = defaultdict(float)
 house_import_pence = defaultdict(float)
 ev_kwh = defaultdict(float)
 ev_pence = defaultdict(float)
@@ -277,7 +282,16 @@ if os.path.isdir(CACHE_DIR) and "import_agreements" in globals():
             house_import_pence[day] += house_part * rate
             ev_kwh[day] += car
             ev_pence[day] += car * ev_rate(agreement, t.astimezone(UTC))
-            no_solar_pence[day] += a.get("load+", 0.0) * rate
+            load = a.get("load+", 0.0)
+            solar = a.get("ppv+", 0.0)
+            no_solar_pence[day] += load * rate
+            export_rate = 0.0
+            if "export_agreements" in globals():
+                ea = find_agreement(export_agreements, t.astimezone(UTC))
+                export_rate = (unit_rate(ea, t.astimezone(UTC)) if ea else 0.0) or 0.0
+            panels_only_pence[day] += (
+                max(0.0, load - solar) * rate - max(0.0, solar - load) * export_rate
+            )
         if complete:
             alpha_days.add(day)
     print(f"Days with solar and battery pricing: {len(alpha_days)}")
@@ -307,6 +321,7 @@ for day in sorted(set(import_kwh) | set(export_kwh)):
         row["ev_kwh"] = round(ev_kwh[day], 2)
         row["ev_cost_gbp"] = round(ev_cost, 2)
         row["no_solar_cost_gbp"] = round(no_solar_pence[day] / 100, 2)
+        row["panels_only_net_gbp"] = round(panels_only_pence[day] / 100, 2)
     rows.append(row)
 
 if not rows:

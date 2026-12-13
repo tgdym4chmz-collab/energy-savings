@@ -114,6 +114,8 @@ h2 { font-size: 19px; margin: 0 0 4px; }
 .tile.muted .v { color: var(--text-3); font-size: 20px; }
 .note { color: var(--text-3); font-size: 13px; margin: -4px 0 12px; }
 .note:empty { display: none; }
+.progress { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+.progress span { display: block; height: 100%; background: var(--battery); border-radius: 999px; }
 .row-title { font-size: 15px; color: var(--text-2); font-weight: 600; margin: 18px 0 8px; }
 .good { color: var(--good); }
 .bad { color: var(--bad); }
@@ -204,6 +206,10 @@ dialog p { margin: 4px 0; color: var(--text-2); }
         <p>What the panels and battery took off the bill, plus export earnings. Car charging is left out.</p>
       </div>
     </div>
+    <div class="legend" id="benefit-legend">
+      <span><i style="background:var(--solar)"></i>Solar, export included</span>
+      <span><i style="background:var(--battery)"></i>Battery</span>
+    </div>
     <div class="chart small"><canvas id="chart-benefit" aria-label="Daily benefit from solar and battery" role="img"></canvas></div>
   </section>
 
@@ -258,6 +264,18 @@ dialog p { margin: 4px 0; color: var(--text-2); }
       </div>
     </div>
     <div class="chart small"><canvas id="chart-cumulative" aria-label="Cumulative net electricity cost" role="img"></canvas></div>
+  </section>
+
+  <section class="card" id="roi">
+    <div class="card-head">
+      <div>
+        <h2>Return on investment: the battery</h2>
+        <p>The battery alone, against what it cost. The panels came with the house, so their saving is not in this.</p>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><span id="roi-bar"></span></div>
+    <div class="tiles" id="roi-tiles" style="margin-top:12px"></div>
+    <p class="note" id="roi-note" style="margin-top:4px"></p>
   </section>
 
   <section class="card hidden" id="table-card">
@@ -330,6 +348,12 @@ dialog p { margin: 4px 0; color: var(--text-2); }
   <p>Read left to right: what the house would have paid with no panels and no battery, what the kit took off that, what the house actually paid for its grid electricity, the export payments on top, and the two positives together as the total benefit.</p>
   <p>"Would have paid" takes the house's use in every half hour, as measured by the AlphaESS inverter, and prices all of it at the Octopus import rate for that half hour. "Actually paid" is the house's share of what Octopus actually charged, including the battery's night charging. Standing charges are the same either way, so they are left out of both.</p>
 
+  <h3>Solar and battery, separately</h3>
+  <p>Three versions of every half hour are costed: no panels and no battery, panels alone, and what actually happened. With panels alone, solar covers the house when it can, the rest is bought at the import rate and any surplus is sold at the export rate. Solar's share is the first minus the second; the battery's share is the second minus the third. A battery day can be negative when it bought more to store than it gave back; it returns when the battery discharges.</p>
+
+  <h3>Battery return on investment</h3>
+  <p>The battery's share of the benefit, added up since it was fitted, against the £4,570 it cost. The panels came with the house, so they are not in it. It uses everything on record, whatever period is selected above.</p>
+
   <h3>The car</h3>
   <p>The Tesla charger is wired outside the inverter, so the inverter never sees it. In each half hour, the car's charging is what Octopus measured coming in minus what the inverter drew from the grid. It costs the same with or without solar and the battery, so it is left out of the savings and shown on its own. Intelligent Octopus Go bills car charging at the night rate whenever it happens, so it is priced that way.</p>
 
@@ -363,6 +387,7 @@ const EVENTS = [
   { date: "2026-05-10", label: "EV arrived" },      // first day on Intelligent Octopus; change if different
   { date: "2026-09-15", label: "Batteries fitted" } // approximate, change to the real date
 ];
+const BATTERY_COST = 4570;
 const BUS_GRANT = 7500;
 const BOILER_UPGRADE_NOTE = "Boiler Upgrade Scheme, England and Wales";
 
@@ -403,6 +428,10 @@ async function load() {
       Object.assign(row, a, { hasKit: true });
       row.saved_gbp = +(d.no_solar_cost_gbp - d.house_import_cost_gbp).toFixed(2);
       row.benefit_gbp = +(row.saved_gbp + d.export_earned_gbp).toFixed(2);
+      if (d.panels_only_net_gbp !== undefined) {
+        row.solar_benefit_gbp = +(d.no_solar_cost_gbp - d.panels_only_net_gbp).toFixed(2);
+        row.battery_benefit_gbp = +(row.benefit_gbp - row.solar_benefit_gbp).toFixed(2);
+      }
     }
     return row;
   });
@@ -411,6 +440,7 @@ async function load() {
   buildChips();
   render();
   renderHeatPump();
+  renderRoi();
   $("foot").textContent = `Data to ${fmtDate(DAYS[DAYS.length - 1].date)}. Figures include VAT.`;
 }
 
@@ -572,9 +602,14 @@ function render() {
     const slice = (arr) => arr.slice(firstIdx);
     const kLabels = slice(labels);
     const kMarkers = markers.filter((m) => m.index >= firstIdx).map((m) => ({ ...m, index: m.index - firstIdx }));
-    drawBars("chart-benefit", kLabels, [
+    const split = kit.every((r) => r.solar_benefit_gbp !== undefined);
+    drawBars("chart-benefit", kLabels, split ? [
+      { label: "Solar", data: slice(kb.map((x) => +sum(x, "solar_benefit_gbp").toFixed(2))), color: "--solar" },
+      { label: "Battery", data: slice(kb.map((x) => +sum(x, "battery_benefit_gbp").toFixed(2))), color: "--battery" }
+    ] : [
       { label: "Benefit", data: slice(kb.map((x) => +sum(x, "benefit_gbp").toFixed(2))), color: "--accent" }
     ], kMarkers, (v) => gbp(v));
+    $("benefit-legend").classList.toggle("hidden", !split);
     const opt = (id, series) => drawBars(id, kLabels, series, kMarkers, (v) => v.toFixed(1) + " kWh", true);
     opt("chart-solar", [
       { label: "Solar generated", data: slice(kb.map((x) => +sum(x, "solar_kwh").toFixed(1))), color: "--solar" },
@@ -694,7 +729,8 @@ const COLS = [
   ["date", "Date"], ["import_kwh", "Imported kWh"], ["import_cost_gbp", "Import £"],
   ["standing_charge_gbp", "Standing £"], ["export_kwh", "Exported kWh"], ["export_earned_gbp", "Export £"],
   ["solar_kwh", "Solar kWh"], ["house_kwh", "House kWh"], ["ev_kwh", "Car kWh"],
-  ["no_solar_cost_gbp", "Would have paid £"], ["benefit_gbp", "Benefit £"],
+  ["no_solar_cost_gbp", "Would have paid £"], ["solar_benefit_gbp", "Solar benefit £"],
+  ["battery_benefit_gbp", "Battery benefit £"], ["benefit_gbp", "Total benefit £"],
   ["gas_kwh", "Gas kWh"], ["gas_cost_gbp", "Gas £"], ["gas_standing_gbp", "Gas standing £"]
 ];
 let tableRows = [];
@@ -811,6 +847,32 @@ function renderHeatPump() {
 
   ["hp-scop", "hp-price", "hp-boiler", "hp-cap", "hp-quote"].forEach((id) => ($(id).oninput = update));
   update();
+}
+
+// ---------------------------------------------------------------
+// Battery return on investment, always over everything on record
+// ---------------------------------------------------------------
+function renderRoi() {
+  const kit = DAYS.filter((d) => d.battery_benefit_gbp !== undefined);
+  if (!kit.length) { $("roi").classList.add("hidden"); return; }
+  const recovered = sum(kit, "battery_benefit_gbp");
+  const share = Math.max(0, Math.min(1, recovered / BATTERY_COST));
+  const perDay = recovered / kit.length;
+  const perYear = perDay * 365;
+  const years = perYear > 0 ? (BATTERY_COST - recovered) / perYear : Infinity;
+  const payDate = new Date(kit[kit.length - 1].date + "T12:00:00Z");
+  payDate.setUTCDate(payDate.getUTCDate() + Math.round(years * 365));
+  const totalYears = perYear > 0 ? BATTERY_COST / perYear : Infinity;
+  $("roi-bar").style.width = (share * 100).toFixed(1) + "%";
+  tiles("roi-tiles", [
+    { k: "Recovered so far", v: gbp0(recovered), s: `of ${gbp0(BATTERY_COST)} · ${(share * 100).toFixed(1)}% · ${gbp0(BATTERY_COST - recovered)} to go`, hero: true },
+    { k: "Benefit per year", v: gbp0(perYear), s: `Estimated from ${kit.length} days so far` },
+    { k: "Annual return", v: (perYear / BATTERY_COST * 100).toFixed(1) + "%", s: `Of the ${gbp0(BATTERY_COST)} outlay` },
+    { k: "Full payback", v: isFinite(totalYears) ? totalYears.toFixed(1) + " yrs" : "–", s: isFinite(years) ? `Around ${MONTHS[payDate.getUTCMonth()]} ${payDate.getUTCFullYear()}` : "" }
+  ]);
+  $("roi-note").textContent = kit.length < 365
+    ? `The yearly figure is scaled up from ${kit.length} days, all since ${fmtDate(kit[0].date)}. The battery mostly earns by charging on the night rate, which works in any season, but summer also lets it store spare solar, so expect this to move once a full year is in.`
+    : "The yearly figure is the average over everything on record.";
 }
 
 // Redraw colours if the system theme changes
