@@ -96,15 +96,21 @@ def load_agreements(mp, is_export):
         if end <= start:
             continue
         code = a["tariff_code"]
+        unit = load_rates(code, "standard-unit-rates", start, end)
         agreements.append(
             {
                 "start": start,
                 "end": end,
-                "unit": load_rates(code, "standard-unit-rates", start, end),
+                "unit": unit,
                 "standing": None
                 if is_export
                 else load_rates(code, "standing-charges", start, end),
             }
+        )
+        # Safe summary: public product name and counts only
+        print(
+            f"Agreement {code[5:-2]} "
+            f"{start.date()} to {end.date()}: {len(unit.rows)} unit rate rows"
         )
     return agreements
 
