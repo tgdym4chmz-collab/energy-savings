@@ -2402,7 +2402,7 @@
   {
     "date": "2026-08-27",
     "import_kwh": 5.949,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.61,
     "standing_charge_gbp": 0.43,
     "export_kwh": 2.119,
     "export_earned_gbp": 0.25
@@ -2410,7 +2410,7 @@
   {
     "date": "2026-08-28",
     "import_kwh": 3.287,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.78,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.324,
     "export_earned_gbp": 0.88
@@ -2418,7 +2418,7 @@
   {
     "date": "2026-08-29",
     "import_kwh": 6.303,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.71,
     "standing_charge_gbp": 0.43,
     "export_kwh": 3.058,
     "export_earned_gbp": 0.37
@@ -2426,7 +2426,7 @@
   {
     "date": "2026-08-30",
     "import_kwh": 3.154,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.72,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.231,
     "export_earned_gbp": 0.99
@@ -2434,7 +2434,7 @@
   {
     "date": "2026-08-31",
     "import_kwh": 2.789,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.62,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.93,
     "export_earned_gbp": 1.31
@@ -2442,7 +2442,7 @@
   {
     "date": "2026-09-01",
     "import_kwh": 3.541,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.85,
     "standing_charge_gbp": 0.43,
     "export_kwh": 12.929,
     "export_earned_gbp": 1.55
@@ -2450,7 +2450,7 @@
   {
     "date": "2026-09-02",
     "import_kwh": 3.534,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.86,
     "standing_charge_gbp": 0.43,
     "export_kwh": 2.451,
     "export_earned_gbp": 0.29
@@ -2458,7 +2458,7 @@
   {
     "date": "2026-09-03",
     "import_kwh": 3.021,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.66,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.724,
     "export_earned_gbp": 0.93
@@ -2466,7 +2466,7 @@
   {
     "date": "2026-09-04",
     "import_kwh": 3.369,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.78,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.218,
     "export_earned_gbp": 1.11
@@ -2474,7 +2474,7 @@
   {
     "date": "2026-09-05",
     "import_kwh": 34.83,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 4.36,
     "standing_charge_gbp": 0.43,
     "export_kwh": 13.507,
     "export_earned_gbp": 1.62
@@ -2482,15 +2482,15 @@
   {
     "date": "2026-09-06",
     "import_kwh": 8.562,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 2.42,
     "standing_charge_gbp": 0.43,
     "export_kwh": 3.875,
-    "export_earned_gbp": 0.46
+    "export_earned_gbp": 0.47
   },
   {
     "date": "2026-09-07",
     "import_kwh": 6.677,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.79,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.981,
     "export_earned_gbp": 1.08
@@ -2498,7 +2498,7 @@
   {
     "date": "2026-09-08",
     "import_kwh": 3.23,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.73,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.319,
     "export_earned_gbp": 1.24
@@ -2506,7 +2506,7 @@
   {
     "date": "2026-09-09",
     "import_kwh": 9.893,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 2.0,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.114,
     "export_earned_gbp": 1.21
@@ -2514,7 +2514,7 @@
   {
     "date": "2026-09-10",
     "import_kwh": 44.159,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 4.92,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.079,
     "export_earned_gbp": 0.61
@@ -2522,7 +2522,7 @@
   {
     "date": "2026-09-11",
     "import_kwh": 2.567,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.57,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.266,
     "export_earned_gbp": 1.11
@@ -2530,7 +2530,7 @@
   {
     "date": "2026-09-12",
     "import_kwh": 3.14,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.79,
     "standing_charge_gbp": 0.43,
     "export_kwh": 3.03,
     "export_earned_gbp": 0.36
@@ -2538,7 +2538,7 @@
   {
     "date": "2026-09-13",
     "import_kwh": 2.489,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.55,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.785,
     "export_earned_gbp": 1.29
@@ -2546,7 +2546,7 @@
   {
     "date": "2026-09-14",
     "import_kwh": 2.651,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.59,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.641,
     "export_earned_gbp": 1.16
@@ -2554,7 +2554,7 @@
   {
     "date": "2026-09-15",
     "import_kwh": 2.177,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.46,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.726,
     "export_earned_gbp": 0.93
@@ -2562,7 +2562,7 @@
   {
     "date": "2026-09-16",
     "import_kwh": 15.955,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.43,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.493,
     "export_earned_gbp": 1.14
@@ -2570,7 +2570,7 @@
   {
     "date": "2026-09-17",
     "import_kwh": 15.137,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.27,
     "standing_charge_gbp": 0.43,
     "export_kwh": 17.102,
     "export_earned_gbp": 2.05
@@ -2578,7 +2578,7 @@
   {
     "date": "2026-09-18",
     "import_kwh": 10.116,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.96,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.381,
     "export_earned_gbp": 1.25
@@ -2586,7 +2586,7 @@
   {
     "date": "2026-09-19",
     "import_kwh": 43.336,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 4.48,
     "standing_charge_gbp": 0.43,
     "export_kwh": 0.34,
     "export_earned_gbp": 0.04
@@ -2594,7 +2594,7 @@
   {
     "date": "2026-09-20",
     "import_kwh": 3.98,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.44,
     "standing_charge_gbp": 0.43,
     "export_kwh": 13.829,
     "export_earned_gbp": 1.66
@@ -2602,7 +2602,7 @@
   {
     "date": "2026-09-21",
     "import_kwh": 6.855,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.62,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.335,
     "export_earned_gbp": 1.0
@@ -2610,7 +2610,7 @@
   {
     "date": "2026-09-22",
     "import_kwh": 13.699,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.19,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.793,
     "export_earned_gbp": 1.06
@@ -2618,7 +2618,7 @@
   {
     "date": "2026-09-23",
     "import_kwh": 11.467,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.02,
     "standing_charge_gbp": 0.43,
     "export_kwh": 14.794,
     "export_earned_gbp": 1.78
@@ -2626,7 +2626,7 @@
   {
     "date": "2026-09-24",
     "import_kwh": 13.171,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.09,
     "standing_charge_gbp": 0.43,
     "export_kwh": 19.98,
     "export_earned_gbp": 2.4
@@ -2634,7 +2634,7 @@
   {
     "date": "2026-09-25",
     "import_kwh": 24.903,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 2.21,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.48,
     "export_earned_gbp": 1.26
@@ -2642,7 +2642,7 @@
   {
     "date": "2026-09-26",
     "import_kwh": 13.242,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.17,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.69,
     "export_earned_gbp": 1.16
@@ -2650,7 +2650,7 @@
   {
     "date": "2026-09-27",
     "import_kwh": 30.087,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 8.24,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.159,
     "export_earned_gbp": 1.1
@@ -2658,7 +2658,7 @@
   {
     "date": "2026-09-28",
     "import_kwh": 19.365,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.74,
     "standing_charge_gbp": 0.43,
     "export_kwh": 19.101,
     "export_earned_gbp": 2.29
@@ -2666,7 +2666,7 @@
   {
     "date": "2026-09-29",
     "import_kwh": 13.159,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.13,
     "standing_charge_gbp": 0.43,
     "export_kwh": 17.627,
     "export_earned_gbp": 2.12
@@ -2674,7 +2674,7 @@
   {
     "date": "2026-09-30",
     "import_kwh": 13.522,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.17,
     "standing_charge_gbp": 0.43,
     "export_kwh": 14.264,
     "export_earned_gbp": 1.71
@@ -2682,7 +2682,7 @@
   {
     "date": "2026-10-01",
     "import_kwh": 3.474,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.4,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.484,
     "export_earned_gbp": 1.14
@@ -2690,7 +2690,7 @@
   {
     "date": "2026-10-02",
     "import_kwh": 7.728,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.72,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.86,
     "export_earned_gbp": 1.18
@@ -2698,7 +2698,7 @@
   {
     "date": "2026-10-03",
     "import_kwh": 10.985,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.95,
     "standing_charge_gbp": 0.43,
     "export_kwh": 12.173,
     "export_earned_gbp": 1.46
@@ -2706,7 +2706,7 @@
   {
     "date": "2026-10-04",
     "import_kwh": 9.801,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.52,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.775,
     "export_earned_gbp": 0.57
@@ -2714,7 +2714,7 @@
   {
     "date": "2026-10-05",
     "import_kwh": 7.074,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.68,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.564,
     "export_earned_gbp": 0.55
@@ -2722,7 +2722,7 @@
   {
     "date": "2026-10-06",
     "import_kwh": 6.465,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.69,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.099,
     "export_earned_gbp": 0.49
@@ -2730,7 +2730,7 @@
   {
     "date": "2026-10-07",
     "import_kwh": 15.828,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.35,
     "standing_charge_gbp": 0.43,
     "export_kwh": 14.355,
     "export_earned_gbp": 1.72
@@ -2738,7 +2738,7 @@
   {
     "date": "2026-10-08",
     "import_kwh": 8.096,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.74,
     "standing_charge_gbp": 0.43,
     "export_kwh": 12.746,
     "export_earned_gbp": 1.53
@@ -2746,7 +2746,7 @@
   {
     "date": "2026-10-09",
     "import_kwh": 15.278,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.71,
     "standing_charge_gbp": 0.43,
     "export_kwh": 17.514,
     "export_earned_gbp": 2.1
@@ -2754,7 +2754,7 @@
   {
     "date": "2026-10-10",
     "import_kwh": 13.021,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.14,
     "standing_charge_gbp": 0.43,
     "export_kwh": 12.594,
     "export_earned_gbp": 1.51
@@ -2762,7 +2762,7 @@
   {
     "date": "2026-10-11",
     "import_kwh": 12.841,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.98,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.147,
     "export_earned_gbp": 0.5
@@ -2770,7 +2770,7 @@
   {
     "date": "2026-10-12",
     "import_kwh": 42.606,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 4.26,
     "standing_charge_gbp": 0.43,
     "export_kwh": 6.413,
     "export_earned_gbp": 0.77
@@ -2778,7 +2778,7 @@
   {
     "date": "2026-10-13",
     "import_kwh": 7.167,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.73,
     "standing_charge_gbp": 0.43,
     "export_kwh": 11.199,
     "export_earned_gbp": 1.34
@@ -2786,7 +2786,7 @@
   {
     "date": "2026-10-14",
     "import_kwh": 13.094,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.15,
     "standing_charge_gbp": 0.43,
     "export_kwh": 13.374,
     "export_earned_gbp": 1.6
@@ -2794,7 +2794,7 @@
   {
     "date": "2026-10-15",
     "import_kwh": 10.494,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.95,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.442,
     "export_earned_gbp": 0.65
@@ -2802,7 +2802,7 @@
   {
     "date": "2026-10-16",
     "import_kwh": 11.028,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.0,
     "standing_charge_gbp": 0.43,
     "export_kwh": 17.097,
     "export_earned_gbp": 2.05
@@ -2810,7 +2810,7 @@
   {
     "date": "2026-10-17",
     "import_kwh": 13.529,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.2,
     "standing_charge_gbp": 0.43,
     "export_kwh": 13.0,
     "export_earned_gbp": 1.56
@@ -2818,7 +2818,7 @@
   {
     "date": "2026-10-18",
     "import_kwh": 9.193,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.48,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.119,
     "export_earned_gbp": 0.85
@@ -2826,7 +2826,7 @@
   {
     "date": "2026-10-19",
     "import_kwh": 15.909,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.36,
     "standing_charge_gbp": 0.43,
     "export_kwh": 12.309,
     "export_earned_gbp": 1.48
@@ -2834,7 +2834,7 @@
   {
     "date": "2026-10-20",
     "import_kwh": 13.203,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.21,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.578,
     "export_earned_gbp": 0.91
@@ -2842,7 +2842,7 @@
   {
     "date": "2026-10-21",
     "import_kwh": 12.03,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.11,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.787,
     "export_earned_gbp": 1.17
@@ -2850,7 +2850,7 @@
   {
     "date": "2026-10-22",
     "import_kwh": 14.431,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.28,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.116,
     "export_earned_gbp": 1.09
@@ -2858,7 +2858,7 @@
   {
     "date": "2026-10-23",
     "import_kwh": 15.49,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.41,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.103,
     "export_earned_gbp": 0.85
@@ -2866,7 +2866,7 @@
   {
     "date": "2026-10-24",
     "import_kwh": 15.115,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.46,
     "standing_charge_gbp": 0.43,
     "export_kwh": 6.902,
     "export_earned_gbp": 0.83
@@ -2874,7 +2874,7 @@
   {
     "date": "2026-10-25",
     "import_kwh": 14.293,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 2.33,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.932,
     "export_earned_gbp": 1.07
@@ -2882,7 +2882,7 @@
   {
     "date": "2026-10-26",
     "import_kwh": 15.993,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.46,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.062,
     "export_earned_gbp": 0.97
@@ -2890,7 +2890,7 @@
   {
     "date": "2026-10-27",
     "import_kwh": 14.403,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.25,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.991,
     "export_earned_gbp": 1.32
@@ -2898,7 +2898,7 @@
   {
     "date": "2026-10-28",
     "import_kwh": 14.681,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.32,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.863,
     "export_earned_gbp": 1.06
@@ -2906,7 +2906,7 @@
   {
     "date": "2026-10-29",
     "import_kwh": 10.89,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.99,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.991,
     "export_earned_gbp": 0.6
@@ -2914,7 +2914,7 @@
   {
     "date": "2026-10-30",
     "import_kwh": 14.021,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.21,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.942,
     "export_earned_gbp": 1.31
@@ -2922,7 +2922,7 @@
   {
     "date": "2026-10-31",
     "import_kwh": 14.421,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.26,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.677,
     "export_earned_gbp": 0.68
@@ -2930,7 +2930,7 @@
   {
     "date": "2026-11-01",
     "import_kwh": 19.134,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 4.36,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.725,
     "export_earned_gbp": 1.05
@@ -2938,7 +2938,7 @@
   {
     "date": "2026-11-02",
     "import_kwh": 16.107,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.37,
     "standing_charge_gbp": 0.43,
     "export_kwh": 15.423,
     "export_earned_gbp": 1.85
@@ -2946,7 +2946,7 @@
   {
     "date": "2026-11-03",
     "import_kwh": 14.074,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.39,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.884,
     "export_earned_gbp": 1.19
@@ -2954,7 +2954,7 @@
   {
     "date": "2026-11-04",
     "import_kwh": 54.12,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 5.24,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.483,
     "export_earned_gbp": 1.26
@@ -2962,7 +2962,7 @@
   {
     "date": "2026-11-05",
     "import_kwh": 14.374,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.26,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.27,
     "export_earned_gbp": 1.11
@@ -2970,7 +2970,7 @@
   {
     "date": "2026-11-06",
     "import_kwh": 13.974,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.24,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.854,
     "export_earned_gbp": 0.7
@@ -2978,7 +2978,7 @@
   {
     "date": "2026-11-07",
     "import_kwh": 14.337,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.27,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.347,
     "export_earned_gbp": 1.0
@@ -2986,7 +2986,7 @@
   {
     "date": "2026-11-08",
     "import_kwh": 15.674,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 2.6,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.091,
     "export_earned_gbp": 1.09
@@ -2994,7 +2994,7 @@
   {
     "date": "2026-11-09",
     "import_kwh": 12.956,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.19,
     "standing_charge_gbp": 0.43,
     "export_kwh": 13.779,
     "export_earned_gbp": 1.65
@@ -3002,7 +3002,7 @@
   {
     "date": "2026-11-10",
     "import_kwh": 14.275,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.24,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.936,
     "export_earned_gbp": 1.31
@@ -3010,7 +3010,7 @@
   {
     "date": "2026-11-11",
     "import_kwh": 13.293,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.2,
     "standing_charge_gbp": 0.43,
     "export_kwh": 11.378,
     "export_earned_gbp": 1.37
@@ -3018,7 +3018,7 @@
   {
     "date": "2026-11-12",
     "import_kwh": 16.062,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.37,
     "standing_charge_gbp": 0.43,
     "export_kwh": 13.953,
     "export_earned_gbp": 1.67
@@ -3026,7 +3026,7 @@
   {
     "date": "2026-11-13",
     "import_kwh": 11.695,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.11,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.814,
     "export_earned_gbp": 1.3
@@ -3034,7 +3034,7 @@
   {
     "date": "2026-11-14",
     "import_kwh": 10.047,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.01,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.94,
     "export_earned_gbp": 0.95
@@ -3042,7 +3042,7 @@
   {
     "date": "2026-11-15",
     "import_kwh": 16.937,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 3.84,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.606,
     "export_earned_gbp": 0.55
@@ -3050,7 +3050,7 @@
   {
     "date": "2026-11-16",
     "import_kwh": 49.935,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 4.61,
     "standing_charge_gbp": 0.43,
     "export_kwh": 9.675,
     "export_earned_gbp": 1.16
@@ -3058,7 +3058,7 @@
   {
     "date": "2026-11-17",
     "import_kwh": 11.905,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.14,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.885,
     "export_earned_gbp": 0.71
@@ -3066,7 +3066,7 @@
   {
     "date": "2026-11-18",
     "import_kwh": 14.118,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.31,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.895,
     "export_earned_gbp": 0.71
@@ -3074,7 +3074,7 @@
   {
     "date": "2026-11-19",
     "import_kwh": 14.09,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.27,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.962,
     "export_earned_gbp": 0.6
@@ -3082,7 +3082,7 @@
   {
     "date": "2026-11-20",
     "import_kwh": 12.418,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.15,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.948,
     "export_earned_gbp": 1.31
@@ -3090,7 +3090,7 @@
   {
     "date": "2026-11-21",
     "import_kwh": 9.51,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.92,
     "standing_charge_gbp": 0.43,
     "export_kwh": 6.852,
     "export_earned_gbp": 0.82
@@ -3098,7 +3098,7 @@
   {
     "date": "2026-11-22",
     "import_kwh": 12.524,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.71,
     "standing_charge_gbp": 0.43,
     "export_kwh": 8.354,
     "export_earned_gbp": 1.0
@@ -3106,7 +3106,7 @@
   {
     "date": "2026-11-23",
     "import_kwh": 11.356,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.03,
     "standing_charge_gbp": 0.43,
     "export_kwh": 11.76,
     "export_earned_gbp": 1.41
@@ -3114,7 +3114,7 @@
   {
     "date": "2026-11-24",
     "import_kwh": 13.394,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.27,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.349,
     "export_earned_gbp": 0.64
@@ -3122,7 +3122,7 @@
   {
     "date": "2026-11-25",
     "import_kwh": 13.409,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.19,
     "standing_charge_gbp": 0.43,
     "export_kwh": 7.765,
     "export_earned_gbp": 0.93
@@ -3130,7 +3130,7 @@
   {
     "date": "2026-11-26",
     "import_kwh": 10.17,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.98,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.766,
     "export_earned_gbp": 0.57
@@ -3138,7 +3138,7 @@
   {
     "date": "2026-11-27",
     "import_kwh": 11.231,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.13,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.36,
     "export_earned_gbp": 0.52
@@ -3146,7 +3146,7 @@
   {
     "date": "2026-11-28",
     "import_kwh": 15.488,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.47,
     "standing_charge_gbp": 0.43,
     "export_kwh": 2.866,
     "export_earned_gbp": 0.34
@@ -3154,7 +3154,7 @@
   {
     "date": "2026-11-29",
     "import_kwh": 59.734,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 8.2,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.916,
     "export_earned_gbp": 0.59
@@ -3162,7 +3162,7 @@
   {
     "date": "2026-11-30",
     "import_kwh": 11.74,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.15,
     "standing_charge_gbp": 0.43,
     "export_kwh": 6.603,
     "export_earned_gbp": 0.79
@@ -3170,7 +3170,7 @@
   {
     "date": "2026-12-01",
     "import_kwh": 14.09,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.33,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.423,
     "export_earned_gbp": 0.53
@@ -3178,7 +3178,7 @@
   {
     "date": "2026-12-02",
     "import_kwh": 13.32,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.24,
     "standing_charge_gbp": 0.43,
     "export_kwh": 6.239,
     "export_earned_gbp": 0.75
@@ -3186,7 +3186,7 @@
   {
     "date": "2026-12-03",
     "import_kwh": 13.276,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.18,
     "standing_charge_gbp": 0.43,
     "export_kwh": 10.126,
     "export_earned_gbp": 1.22
@@ -3194,7 +3194,7 @@
   {
     "date": "2026-12-04",
     "import_kwh": 13.961,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.31,
     "standing_charge_gbp": 0.43,
     "export_kwh": 6.721,
     "export_earned_gbp": 0.81
@@ -3202,7 +3202,7 @@
   {
     "date": "2026-12-05",
     "import_kwh": 13.91,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.3,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.688,
     "export_earned_gbp": 0.56
@@ -3210,7 +3210,7 @@
   {
     "date": "2026-12-06",
     "import_kwh": 9.892,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 0.99,
     "standing_charge_gbp": 0.43,
     "export_kwh": 3.752,
     "export_earned_gbp": 0.45
@@ -3218,7 +3218,7 @@
   {
     "date": "2026-12-07",
     "import_kwh": 12.118,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.16,
     "standing_charge_gbp": 0.43,
     "export_kwh": 5.747,
     "export_earned_gbp": 0.69
@@ -3226,7 +3226,7 @@
   {
     "date": "2026-12-08",
     "import_kwh": 13.118,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.21,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.658,
     "export_earned_gbp": 0.56
@@ -3234,7 +3234,7 @@
   {
     "date": "2026-12-09",
     "import_kwh": 14.15,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 1.32,
     "standing_charge_gbp": 0.43,
     "export_kwh": 3.424,
     "export_earned_gbp": 0.41
@@ -3242,7 +3242,7 @@
   {
     "date": "2026-12-10",
     "import_kwh": 17.577,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 2.2,
     "standing_charge_gbp": 0.43,
     "export_kwh": 3.732,
     "export_earned_gbp": 0.45
@@ -3250,7 +3250,7 @@
   {
     "date": "2026-12-11",
     "import_kwh": 47.856,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 4.32,
     "standing_charge_gbp": 0.43,
     "export_kwh": 2.115,
     "export_earned_gbp": 0.25
@@ -3258,7 +3258,7 @@
   {
     "date": "2026-12-12",
     "import_kwh": 11.495,
-    "import_cost_gbp": 0.0,
+    "import_cost_gbp": 2.04,
     "standing_charge_gbp": 0.43,
     "export_kwh": 4.844,
     "export_earned_gbp": 0.58
