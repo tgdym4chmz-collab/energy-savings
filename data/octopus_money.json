@@ -1493,7 +1493,7 @@
     "import_cost_gbp": 0.48,
     "standing_charge_gbp": 0.48,
     "export_kwh": 12.125,
-    "export_earned_gbp": 1.45
+    "export_earned_gbp": 1.46
   },
   {
     "date": "2026-05-06",
@@ -2561,7 +2561,8 @@
     "house_import_cost_gbp": 0.4,
     "ev_kwh": 0.2,
     "ev_cost_gbp": 0.02,
-    "no_solar_cost_gbp": 0.98
+    "no_solar_cost_gbp": 0.98,
+    "panels_only_net_gbp": 0.4
   },
   {
     "date": "2026-09-16",
@@ -2573,7 +2574,8 @@
     "house_import_cost_gbp": 1.23,
     "ev_kwh": 0.91,
     "ev_cost_gbp": 0.07,
-    "no_solar_cost_gbp": 1.94
+    "no_solar_cost_gbp": 1.94,
+    "panels_only_net_gbp": 0.18
   },
   {
     "date": "2026-09-17",
@@ -2585,7 +2587,8 @@
     "house_import_cost_gbp": 1.18,
     "ev_kwh": 0.54,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.13
+    "no_solar_cost_gbp": 1.13,
+    "panels_only_net_gbp": -0.45
   },
   {
     "date": "2026-09-18",
@@ -2597,7 +2600,8 @@
     "house_import_cost_gbp": 0.65,
     "ev_kwh": 2.56,
     "ev_cost_gbp": 0.19,
-    "no_solar_cost_gbp": 1.96
+    "no_solar_cost_gbp": 1.96,
+    "panels_only_net_gbp": 1.07
   },
   {
     "date": "2026-09-19",
@@ -2609,7 +2613,8 @@
     "house_import_cost_gbp": 0.82,
     "ev_kwh": 33.44,
     "ev_cost_gbp": 2.55,
-    "no_solar_cost_gbp": 2.81
+    "no_solar_cost_gbp": 2.81,
+    "panels_only_net_gbp": 0.8
   },
   {
     "date": "2026-09-20",
@@ -2621,7 +2626,8 @@
     "house_import_cost_gbp": 0.31,
     "ev_kwh": 0.68,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.87
+    "no_solar_cost_gbp": 1.87,
+    "panels_only_net_gbp": -0.89
   },
   {
     "date": "2026-09-21",
@@ -2633,7 +2639,8 @@
     "house_import_cost_gbp": 0.51,
     "ev_kwh": 0.66,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.98
+    "no_solar_cost_gbp": 1.98,
+    "panels_only_net_gbp": 1.06
   },
   {
     "date": "2026-09-22",
@@ -2645,7 +2652,8 @@
     "house_import_cost_gbp": 1.03,
     "ev_kwh": 0.76,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.94
+    "no_solar_cost_gbp": 1.94,
+    "panels_only_net_gbp": 0.95
   },
   {
     "date": "2026-09-23",
@@ -2657,7 +2665,8 @@
     "house_import_cost_gbp": 0.87,
     "ev_kwh": 0.55,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 2.47
+    "no_solar_cost_gbp": 2.47,
+    "panels_only_net_gbp": 0.14
   },
   {
     "date": "2026-09-24",
@@ -2669,7 +2678,8 @@
     "house_import_cost_gbp": 0.99,
     "ev_kwh": 0.52,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.33
+    "no_solar_cost_gbp": 1.33,
+    "panels_only_net_gbp": -0.77
   },
   {
     "date": "2026-09-25",
@@ -2681,7 +2691,8 @@
     "house_import_cost_gbp": 1.08,
     "ev_kwh": 11.76,
     "ev_cost_gbp": 0.9,
-    "no_solar_cost_gbp": 1.17
+    "no_solar_cost_gbp": 1.17,
+    "panels_only_net_gbp": 0.24
   },
   {
     "date": "2026-09-26",
@@ -2693,7 +2704,8 @@
     "house_import_cost_gbp": 1.07,
     "ev_kwh": 0.45,
     "ev_cost_gbp": 0.03,
-    "no_solar_cost_gbp": 1.02
+    "no_solar_cost_gbp": 1.02,
+    "panels_only_net_gbp": -0.74
   },
   {
     "date": "2026-09-27",
@@ -2705,7 +2717,8 @@
     "house_import_cost_gbp": 1.34,
     "ev_kwh": 24.94,
     "ev_cost_gbp": 1.9,
-    "no_solar_cost_gbp": 1.29
+    "no_solar_cost_gbp": 1.29,
+    "panels_only_net_gbp": 0.23
   },
   {
     "date": "2026-09-28",
@@ -2717,7 +2730,8 @@
     "house_import_cost_gbp": 0.69,
     "ev_kwh": 10.88,
     "ev_cost_gbp": 0.83,
-    "no_solar_cost_gbp": 1.81
+    "no_solar_cost_gbp": 1.81,
+    "panels_only_net_gbp": -0.73
   },
   {
     "date": "2026-09-29",
@@ -2729,7 +2743,8 @@
     "house_import_cost_gbp": 1.04,
     "ev_kwh": 0.41,
     "ev_cost_gbp": 0.03,
-    "no_solar_cost_gbp": 1.61
+    "no_solar_cost_gbp": 1.61,
+    "panels_only_net_gbp": -0.68
   },
   {
     "date": "2026-09-30",
@@ -2741,7 +2756,8 @@
     "house_import_cost_gbp": 1.06,
     "ev_kwh": 0.58,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.7
+    "no_solar_cost_gbp": 1.7,
+    "panels_only_net_gbp": -0.33
   },
   {
     "date": "2026-10-01",
@@ -2753,7 +2769,8 @@
     "house_import_cost_gbp": 0.3,
     "ev_kwh": 0.45,
     "ev_cost_gbp": 0.03,
-    "no_solar_cost_gbp": 1.1
+    "no_solar_cost_gbp": 1.1,
+    "panels_only_net_gbp": -1.06
   },
   {
     "date": "2026-10-02",
@@ -2765,7 +2782,8 @@
     "house_import_cost_gbp": 0.59,
     "ev_kwh": 0.61,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.62
+    "no_solar_cost_gbp": 1.62,
+    "panels_only_net_gbp": 0.34
   },
   {
     "date": "2026-10-03",
@@ -2777,7 +2795,8 @@
     "house_import_cost_gbp": 0.84,
     "ev_kwh": 0.47,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 2.69
+    "no_solar_cost_gbp": 2.69,
+    "panels_only_net_gbp": 0.04
   },
   {
     "date": "2026-10-04",
@@ -2789,7 +2808,8 @@
     "house_import_cost_gbp": 1.34,
     "ev_kwh": 0.69,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.42
+    "no_solar_cost_gbp": 2.42,
+    "panels_only_net_gbp": 1.03
   },
   {
     "date": "2026-10-05",
@@ -2801,7 +2821,8 @@
     "house_import_cost_gbp": 0.57,
     "ev_kwh": 0.48,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.81
+    "no_solar_cost_gbp": 1.81,
+    "panels_only_net_gbp": 0.55
   },
   {
     "date": "2026-10-06",
@@ -2813,7 +2834,8 @@
     "house_import_cost_gbp": 0.55,
     "ev_kwh": 0.7,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.52
+    "no_solar_cost_gbp": 1.52,
+    "panels_only_net_gbp": 0.63
   },
   {
     "date": "2026-10-07",
@@ -2825,7 +2847,8 @@
     "house_import_cost_gbp": 1.24,
     "ev_kwh": 0.53,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.69
+    "no_solar_cost_gbp": 1.69,
+    "panels_only_net_gbp": -0.23
   },
   {
     "date": "2026-10-08",
@@ -2837,7 +2860,8 @@
     "house_import_cost_gbp": 0.63,
     "ev_kwh": 0.49,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 2.18
+    "no_solar_cost_gbp": 2.18,
+    "panels_only_net_gbp": 0.39
   },
   {
     "date": "2026-10-09",
@@ -2849,7 +2873,8 @@
     "house_import_cost_gbp": 1.55,
     "ev_kwh": 0.74,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.4
+    "no_solar_cost_gbp": 1.4,
+    "panels_only_net_gbp": -0.22
   },
   {
     "date": "2026-10-10",
@@ -2861,7 +2886,8 @@
     "house_import_cost_gbp": 1.02,
     "ev_kwh": 0.56,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.71
+    "no_solar_cost_gbp": 1.71,
+    "panels_only_net_gbp": -0.19
   },
   {
     "date": "2026-10-11",
@@ -2873,7 +2899,8 @@
     "house_import_cost_gbp": 1.54,
     "ev_kwh": 4.33,
     "ev_cost_gbp": 0.33,
-    "no_solar_cost_gbp": 0.92
+    "no_solar_cost_gbp": 0.92,
+    "panels_only_net_gbp": -0.15
   },
   {
     "date": "2026-10-12",
@@ -2885,7 +2912,8 @@
     "house_import_cost_gbp": 0.41,
     "ev_kwh": 38.5,
     "ev_cost_gbp": 2.93,
-    "no_solar_cost_gbp": 1.38
+    "no_solar_cost_gbp": 1.38,
+    "panels_only_net_gbp": 0.43
   },
   {
     "date": "2026-10-13",
@@ -2897,7 +2925,8 @@
     "house_import_cost_gbp": 0.57,
     "ev_kwh": 0.65,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.78
+    "no_solar_cost_gbp": 1.78,
+    "panels_only_net_gbp": -0.06
   },
   {
     "date": "2026-10-14",
@@ -2909,7 +2938,8 @@
     "house_import_cost_gbp": 1.05,
     "ev_kwh": 0.38,
     "ev_cost_gbp": 0.03,
-    "no_solar_cost_gbp": 1.5
+    "no_solar_cost_gbp": 1.5,
+    "panels_only_net_gbp": -0.29
   },
   {
     "date": "2026-10-15",
@@ -2921,7 +2951,8 @@
     "house_import_cost_gbp": 0.81,
     "ev_kwh": 0.83,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.42
+    "no_solar_cost_gbp": 1.42,
+    "panels_only_net_gbp": 1.0
   },
   {
     "date": "2026-10-16",
@@ -2933,7 +2964,8 @@
     "house_import_cost_gbp": 0.87,
     "ev_kwh": 0.59,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.5
+    "no_solar_cost_gbp": 1.5,
+    "panels_only_net_gbp": -0.04
   },
   {
     "date": "2026-10-17",
@@ -2945,7 +2977,8 @@
     "house_import_cost_gbp": 1.07,
     "ev_kwh": 0.6,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.94
+    "no_solar_cost_gbp": 2.94,
+    "panels_only_net_gbp": 0.1
   },
   {
     "date": "2026-10-18",
@@ -2957,7 +2990,8 @@
     "house_import_cost_gbp": 1.27,
     "ev_kwh": 0.77,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 3.57
+    "no_solar_cost_gbp": 3.57,
+    "panels_only_net_gbp": 1.12
   },
   {
     "date": "2026-10-19",
@@ -2969,7 +3003,8 @@
     "house_import_cost_gbp": 1.24,
     "ev_kwh": 0.66,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.33
+    "no_solar_cost_gbp": 1.33,
+    "panels_only_net_gbp": 0.32
   },
   {
     "date": "2026-10-20",
@@ -2981,7 +3016,8 @@
     "house_import_cost_gbp": 1.05,
     "ev_kwh": 0.81,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.66
+    "no_solar_cost_gbp": 1.66,
+    "panels_only_net_gbp": 1.36
   },
   {
     "date": "2026-10-21",
@@ -2993,7 +3029,8 @@
     "house_import_cost_gbp": 0.98,
     "ev_kwh": 0.56,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.21
+    "no_solar_cost_gbp": 1.21,
+    "panels_only_net_gbp": 0.58
   },
   {
     "date": "2026-10-22",
@@ -3005,7 +3042,8 @@
     "house_import_cost_gbp": 1.11,
     "ev_kwh": 0.69,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.23
+    "no_solar_cost_gbp": 2.23,
+    "panels_only_net_gbp": 1.02
   },
   {
     "date": "2026-10-23",
@@ -3017,7 +3055,8 @@
     "house_import_cost_gbp": 1.23,
     "ev_kwh": 0.75,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.72
+    "no_solar_cost_gbp": 1.72,
+    "panels_only_net_gbp": 1.49
   },
   {
     "date": "2026-10-24",
@@ -3029,7 +3068,8 @@
     "house_import_cost_gbp": 1.3,
     "ev_kwh": 0.7,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.59
+    "no_solar_cost_gbp": 1.59,
+    "panels_only_net_gbp": 1.36
   },
   {
     "date": "2026-10-25",
@@ -3041,7 +3081,8 @@
     "house_import_cost_gbp": 2.16,
     "ev_kwh": 0.66,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.39
+    "no_solar_cost_gbp": 2.39,
+    "panels_only_net_gbp": 1.08
   },
   {
     "date": "2026-10-26",
@@ -3053,7 +3094,8 @@
     "house_import_cost_gbp": 1.3,
     "ev_kwh": 0.66,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.52
+    "no_solar_cost_gbp": 1.52,
+    "panels_only_net_gbp": 1.19
   },
   {
     "date": "2026-10-27",
@@ -3065,7 +3107,8 @@
     "house_import_cost_gbp": 1.14,
     "ev_kwh": 0.43,
     "ev_cost_gbp": 0.03,
-    "no_solar_cost_gbp": 1.66
+    "no_solar_cost_gbp": 1.66,
+    "panels_only_net_gbp": 0.77
   },
   {
     "date": "2026-10-28",
@@ -3077,7 +3120,8 @@
     "house_import_cost_gbp": 1.18,
     "ev_kwh": 0.61,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.31
+    "no_solar_cost_gbp": 1.31,
+    "panels_only_net_gbp": 0.77
   },
   {
     "date": "2026-10-29",
@@ -3089,7 +3133,8 @@
     "house_import_cost_gbp": 0.85,
     "ev_kwh": 0.59,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.01
+    "no_solar_cost_gbp": 2.01,
+    "panels_only_net_gbp": 1.02
   },
   {
     "date": "2026-10-30",
@@ -3101,7 +3146,8 @@
     "house_import_cost_gbp": 1.07,
     "ev_kwh": 0.61,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.21
+    "no_solar_cost_gbp": 2.21,
+    "panels_only_net_gbp": 1.39
   },
   {
     "date": "2026-10-31",
@@ -3113,7 +3159,8 @@
     "house_import_cost_gbp": 1.11,
     "ev_kwh": 0.64,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.92
+    "no_solar_cost_gbp": 1.92,
+    "panels_only_net_gbp": 0.98
   },
   {
     "date": "2026-11-01",
@@ -3125,7 +3172,8 @@
     "house_import_cost_gbp": 1.91,
     "ev_kwh": 8.01,
     "ev_cost_gbp": 0.61,
-    "no_solar_cost_gbp": 1.85
+    "no_solar_cost_gbp": 1.85,
+    "panels_only_net_gbp": 0.86
   },
   {
     "date": "2026-11-02",
@@ -3137,7 +3185,8 @@
     "house_import_cost_gbp": 1.26,
     "ev_kwh": 0.56,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.56
+    "no_solar_cost_gbp": 1.56,
+    "panels_only_net_gbp": 0.05
   },
   {
     "date": "2026-11-03",
@@ -3149,7 +3198,8 @@
     "house_import_cost_gbp": 0.81,
     "ev_kwh": 4.64,
     "ev_cost_gbp": 0.35,
-    "no_solar_cost_gbp": 1.07
+    "no_solar_cost_gbp": 1.07,
+    "panels_only_net_gbp": 0.42
   },
   {
     "date": "2026-11-04",
@@ -3161,7 +3211,8 @@
     "house_import_cost_gbp": 3.68,
     "ev_kwh": 9.56,
     "ev_cost_gbp": 0.73,
-    "no_solar_cost_gbp": 10.67
+    "no_solar_cost_gbp": 10.67,
+    "panels_only_net_gbp": 3.34
   },
   {
     "date": "2026-11-05",
@@ -3173,7 +3224,8 @@
     "house_import_cost_gbp": 1.1,
     "ev_kwh": 1.07,
     "ev_cost_gbp": 0.08,
-    "no_solar_cost_gbp": 2.39
+    "no_solar_cost_gbp": 2.39,
+    "panels_only_net_gbp": 1.81
   },
   {
     "date": "2026-11-06",
@@ -3185,7 +3237,8 @@
     "house_import_cost_gbp": 1.05,
     "ev_kwh": 0.82,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.96
+    "no_solar_cost_gbp": 1.96,
+    "panels_only_net_gbp": 1.49
   },
   {
     "date": "2026-11-07",
@@ -3197,7 +3250,8 @@
     "house_import_cost_gbp": 1.13,
     "ev_kwh": 0.6,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.29
+    "no_solar_cost_gbp": 1.29,
+    "panels_only_net_gbp": 0.87
   },
   {
     "date": "2026-11-08",
@@ -3209,7 +3263,8 @@
     "house_import_cost_gbp": 2.4,
     "ev_kwh": 0.74,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.4
+    "no_solar_cost_gbp": 1.4,
+    "panels_only_net_gbp": 0.83
   },
   {
     "date": "2026-11-09",
@@ -3221,7 +3276,8 @@
     "house_import_cost_gbp": 1.06,
     "ev_kwh": 0.63,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.64
+    "no_solar_cost_gbp": 1.64,
+    "panels_only_net_gbp": 0.45
   },
   {
     "date": "2026-11-10",
@@ -3233,7 +3289,8 @@
     "house_import_cost_gbp": 1.11,
     "ev_kwh": 0.7,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.69
+    "no_solar_cost_gbp": 1.69,
+    "panels_only_net_gbp": 0.56
   },
   {
     "date": "2026-11-11",
@@ -3245,7 +3302,8 @@
     "house_import_cost_gbp": 1.05,
     "ev_kwh": 0.6,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.79
+    "no_solar_cost_gbp": 1.79,
+    "panels_only_net_gbp": 0.69
   },
   {
     "date": "2026-11-12",
@@ -3257,7 +3315,8 @@
     "house_import_cost_gbp": 1.25,
     "ev_kwh": 0.5,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.8
+    "no_solar_cost_gbp": 1.8,
+    "panels_only_net_gbp": 0.25
   },
   {
     "date": "2026-11-13",
@@ -3269,7 +3328,8 @@
     "house_import_cost_gbp": 0.99,
     "ev_kwh": 0.52,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.3
+    "no_solar_cost_gbp": 1.3,
+    "panels_only_net_gbp": -0.17
   },
   {
     "date": "2026-11-14",
@@ -3281,7 +3341,8 @@
     "house_import_cost_gbp": 0.87,
     "ev_kwh": 0.62,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 0.95
+    "no_solar_cost_gbp": 0.95,
+    "panels_only_net_gbp": -0.11
   },
   {
     "date": "2026-11-15",
@@ -3293,7 +3354,8 @@
     "house_import_cost_gbp": 1.15,
     "ev_kwh": 11.45,
     "ev_cost_gbp": 0.87,
-    "no_solar_cost_gbp": 2.1
+    "no_solar_cost_gbp": 2.1,
+    "panels_only_net_gbp": 1.56
   },
   {
     "date": "2026-11-16",
@@ -3305,7 +3367,8 @@
     "house_import_cost_gbp": 0.94,
     "ev_kwh": 39.12,
     "ev_cost_gbp": 2.98,
-    "no_solar_cost_gbp": 1.23
+    "no_solar_cost_gbp": 1.23,
+    "panels_only_net_gbp": -0.11
   },
   {
     "date": "2026-11-17",
@@ -3317,7 +3380,8 @@
     "house_import_cost_gbp": 0.98,
     "ev_kwh": 0.66,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.87
+    "no_solar_cost_gbp": 1.87,
+    "panels_only_net_gbp": 1.63
   },
   {
     "date": "2026-11-18",
@@ -3329,7 +3393,8 @@
     "house_import_cost_gbp": 1.12,
     "ev_kwh": 0.81,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 2.18
+    "no_solar_cost_gbp": 2.18,
+    "panels_only_net_gbp": 1.6
   },
   {
     "date": "2026-11-19",
@@ -3341,7 +3406,8 @@
     "house_import_cost_gbp": 1.11,
     "ev_kwh": 0.68,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.68
+    "no_solar_cost_gbp": 2.68,
+    "panels_only_net_gbp": 2.05
   },
   {
     "date": "2026-11-20",
@@ -3353,7 +3419,8 @@
     "house_import_cost_gbp": 1.0,
     "ev_kwh": 0.61,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.18
+    "no_solar_cost_gbp": 2.18,
+    "panels_only_net_gbp": 0.86
   },
   {
     "date": "2026-11-21",
@@ -3365,7 +3432,8 @@
     "house_import_cost_gbp": 0.78,
     "ev_kwh": 0.58,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.82
+    "no_solar_cost_gbp": 1.82,
+    "panels_only_net_gbp": 0.44
   },
   {
     "date": "2026-11-22",
@@ -3377,7 +3445,8 @@
     "house_import_cost_gbp": 1.53,
     "ev_kwh": 0.75,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 2.09
+    "no_solar_cost_gbp": 2.09,
+    "panels_only_net_gbp": 0.62
   },
   {
     "date": "2026-11-23",
@@ -3389,7 +3458,8 @@
     "house_import_cost_gbp": 0.9,
     "ev_kwh": 0.6,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.46
+    "no_solar_cost_gbp": 1.46,
+    "panels_only_net_gbp": 0.44
   },
   {
     "date": "2026-11-24",
@@ -3401,7 +3471,8 @@
     "house_import_cost_gbp": 1.11,
     "ev_kwh": 0.75,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.83
+    "no_solar_cost_gbp": 1.83,
+    "panels_only_net_gbp": 1.79
   },
   {
     "date": "2026-11-25",
@@ -3413,7 +3484,8 @@
     "house_import_cost_gbp": 1.04,
     "ev_kwh": 0.61,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.83
+    "no_solar_cost_gbp": 1.83,
+    "panels_only_net_gbp": 1.03
   },
   {
     "date": "2026-11-26",
@@ -3425,7 +3497,8 @@
     "house_import_cost_gbp": 0.83,
     "ev_kwh": 0.53,
     "ev_cost_gbp": 0.04,
-    "no_solar_cost_gbp": 1.43
+    "no_solar_cost_gbp": 1.43,
+    "panels_only_net_gbp": 0.8
   },
   {
     "date": "2026-11-27",
@@ -3437,7 +3510,8 @@
     "house_import_cost_gbp": 0.95,
     "ev_kwh": 0.7,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.82
+    "no_solar_cost_gbp": 1.82,
+    "panels_only_net_gbp": 1.69
   },
   {
     "date": "2026-11-28",
@@ -3449,7 +3523,8 @@
     "house_import_cost_gbp": 1.29,
     "ev_kwh": 0.71,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.14
+    "no_solar_cost_gbp": 2.14,
+    "panels_only_net_gbp": 2.12
   },
   {
     "date": "2026-11-29",
@@ -3461,7 +3536,8 @@
     "house_import_cost_gbp": 1.95,
     "ev_kwh": 46.67,
     "ev_cost_gbp": 3.56,
-    "no_solar_cost_gbp": 2.16
+    "no_solar_cost_gbp": 2.16,
+    "panels_only_net_gbp": 1.4
   },
   {
     "date": "2026-11-30",
@@ -3473,7 +3549,8 @@
     "house_import_cost_gbp": 1.01,
     "ev_kwh": 0.6,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.3
+    "no_solar_cost_gbp": 1.3,
+    "panels_only_net_gbp": 1.28
   },
   {
     "date": "2026-12-01",
@@ -3485,7 +3562,8 @@
     "house_import_cost_gbp": 1.16,
     "ev_kwh": 0.72,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.23
+    "no_solar_cost_gbp": 2.23,
+    "panels_only_net_gbp": 2.1
   },
   {
     "date": "2026-12-02",
@@ -3497,7 +3575,8 @@
     "house_import_cost_gbp": 1.06,
     "ev_kwh": 0.78,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.72
+    "no_solar_cost_gbp": 1.72,
+    "panels_only_net_gbp": 1.26
   },
   {
     "date": "2026-12-03",
@@ -3509,7 +3588,8 @@
     "house_import_cost_gbp": 1.04,
     "ev_kwh": 0.79,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.66
+    "no_solar_cost_gbp": 1.66,
+    "panels_only_net_gbp": 0.64
   },
   {
     "date": "2026-12-04",
@@ -3521,7 +3601,8 @@
     "house_import_cost_gbp": 1.14,
     "ev_kwh": 0.72,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.54
+    "no_solar_cost_gbp": 1.54,
+    "panels_only_net_gbp": 1.25
   },
   {
     "date": "2026-12-05",
@@ -3533,7 +3614,8 @@
     "house_import_cost_gbp": 1.14,
     "ev_kwh": 0.75,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 1.37
+    "no_solar_cost_gbp": 1.37,
+    "panels_only_net_gbp": 1.11
   },
   {
     "date": "2026-12-06",
@@ -3545,7 +3627,8 @@
     "house_import_cost_gbp": 0.83,
     "ev_kwh": 0.66,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 2.1
+    "no_solar_cost_gbp": 2.1,
+    "panels_only_net_gbp": 1.71
   },
   {
     "date": "2026-12-07",
@@ -3557,7 +3640,8 @@
     "house_import_cost_gbp": 1.0,
     "ev_kwh": 0.7,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.57
+    "no_solar_cost_gbp": 1.57,
+    "panels_only_net_gbp": 1.4
   },
   {
     "date": "2026-12-08",
@@ -3569,7 +3653,8 @@
     "house_import_cost_gbp": 1.04,
     "ev_kwh": 0.78,
     "ev_cost_gbp": 0.06,
-    "no_solar_cost_gbp": 2.17
+    "no_solar_cost_gbp": 2.17,
+    "panels_only_net_gbp": 2.0
   },
   {
     "date": "2026-12-09",
@@ -3581,7 +3666,8 @@
     "house_import_cost_gbp": 1.16,
     "ev_kwh": 0.65,
     "ev_cost_gbp": 0.05,
-    "no_solar_cost_gbp": 1.81
+    "no_solar_cost_gbp": 1.81,
+    "panels_only_net_gbp": 1.62
   },
   {
     "date": "2026-12-10",
@@ -3593,7 +3679,8 @@
     "house_import_cost_gbp": 0.96,
     "ev_kwh": 6.78,
     "ev_cost_gbp": 0.52,
-    "no_solar_cost_gbp": 2.16
+    "no_solar_cost_gbp": 2.16,
+    "panels_only_net_gbp": 1.82
   },
   {
     "date": "2026-12-11",
@@ -3605,7 +3692,8 @@
     "house_import_cost_gbp": 0.86,
     "ev_kwh": 37.82,
     "ev_cost_gbp": 2.88,
-    "no_solar_cost_gbp": 1.79
+    "no_solar_cost_gbp": 1.79,
+    "panels_only_net_gbp": 1.18
   },
   {
     "date": "2026-12-12",
@@ -3617,6 +3705,7 @@
     "house_import_cost_gbp": 0.78,
     "ev_kwh": 4.18,
     "ev_cost_gbp": 0.32,
-    "no_solar_cost_gbp": 1.11
+    "no_solar_cost_gbp": 1.11,
+    "panels_only_net_gbp": 0.9
   }
 ]
