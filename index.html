@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Energy savings</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
@@ -25,6 +26,8 @@
   --export: #257de0;
   --gas: #f2a600;
   --hp: #00b894;
+  --solar: #00b894;
+  --battery: #257de0;
   --marker: #6b6b6b;
 }
 @media (prefers-color-scheme: dark) {
@@ -47,6 +50,8 @@
     --export: #338ced;
     --gas: #d28e05;
     --hp: #00a888;
+    --solar: #00a888;
+    --battery: #338ced;
     --marker: #9c9c9c;
   }
 }
@@ -56,7 +61,7 @@
   --text: #efefef; --text-2: #a8a8a8; --text-3: #7c7c7c;
   --accent: #3cc4a4; --accent-soft: #123a31; --good: #4cc27e; --bad: #f07b73;
   --grid: #262626; --import: #e76624; --standing: #00a888; --export: #338ced;
-  --gas: #d28e05; --hp: #00a888; --marker: #9c9c9c;
+  --gas: #d28e05; --hp: #00a888; --solar: #00a888; --battery: #338ced; --marker: #9c9c9c;
 }
 
 * { box-sizing: border-box; }
@@ -107,6 +112,9 @@ h2 { font-size: 19px; margin: 0 0 4px; }
 .tile.hero { background: var(--accent-soft); border-color: transparent; }
 .tile.muted { background: transparent; border-style: dashed; }
 .tile.muted .v { color: var(--text-3); font-size: 20px; }
+.note { color: var(--text-3); font-size: 13px; margin: -4px 0 12px; }
+.note:empty { display: none; }
+.row-title { font-size: 15px; color: var(--text-2); font-weight: 600; margin: 18px 0 8px; }
 .good { color: var(--good); }
 .bad { color: var(--bad); }
 
@@ -166,7 +174,7 @@ dialog p { margin: 4px 0; color: var(--text-2); }
 <body>
 <div class="wrap">
   <h1>Energy savings</h1>
-  <p class="lede">Octopus half-hourly meter reads and tariff prices for electricity and gas. Solar and battery figures from the AlphaESS inverter are next.</p>
+  <p class="lede">AlphaESS inverter joined to Octopus half-hourly meter reads and tariff prices, for electricity and gas.</p>
 
   <div class="nav">
     <button class="btn" id="btn-table" type="button" aria-expanded="false">Data</button>
@@ -183,13 +191,40 @@ dialog p { margin: 4px 0; color: var(--text-2); }
 
   <div class="chips" id="chips"></div>
 
+  <div class="tiles" id="tiles-save"></div>
+  <p class="note" id="save-note"></p>
+  <div class="tiles" id="tiles-detail"></div>
+  <h2 class="row-title">Bills</h2>
   <div class="tiles" id="tiles"></div>
-  <div class="tiles" id="tiles-next"></div>
+
+  <section class="card" id="card-benefit">
+    <div class="card-head">
+      <div>
+        <h2>The benefit, <span class="bucket-word">by day</span></h2>
+        <p>What the panels and battery took off the bill, plus export earnings. Car charging is left out.</p>
+      </div>
+    </div>
+    <div class="chart small"><canvas id="chart-benefit" aria-label="Daily benefit from solar and battery" role="img"></canvas></div>
+  </section>
+
+  <section class="card" id="card-solar">
+    <div class="card-head">
+      <div>
+        <h2>Solar and battery</h2>
+        <p>What the panels generated and what the battery gave back to the house.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--solar)"></i>Solar generated</span>
+      <span><i style="background:var(--battery)"></i>Battery discharged</span>
+    </div>
+    <div class="chart small"><canvas id="chart-solar" aria-label="Solar generation and battery discharge over time" role="img"></canvas></div>
+  </section>
 
   <section class="card">
     <div class="card-head">
       <div>
-        <h2>Where the money went, <span id="bucket-word">by day</span></h2>
+        <h2>Where the money went, <span class="bucket-word">by day</span></h2>
         <p>Paid above the line, earned below it.</p>
       </div>
     </div>
@@ -292,10 +327,20 @@ dialog p { margin: 4px 0; color: var(--text-2); }
   <p>Every half hour of electricity and gas is read from the Octopus smart meters and priced at the rate in force for that half hour, using the tariff history on the account. Figures include VAT. Data runs from the first smart meter reading after moving in.</p>
 
   <h3>The headline row</h3>
-  <p>Electricity paid is what the imported energy cost plus the daily standing charge. Export earnings are what Octopus paid for electricity sent back to the grid. Net electricity is the first minus the second. Gas is its energy cost plus its own standing charge.</p>
+  <p>Read left to right: what the house would have paid with no panels and no battery, what the kit took off that, what the house actually paid for its grid electricity, the export payments on top, and the two positives together as the total benefit.</p>
+  <p>"Would have paid" takes the house's use in every half hour, as measured by the AlphaESS inverter, and prices all of it at the Octopus import rate for that half hour. "Actually paid" is the house's share of what Octopus actually charged, including the battery's night charging. Standing charges are the same either way, so they are left out of both.</p>
+
+  <h3>The car</h3>
+  <p>The Tesla charger is wired outside the inverter, so the inverter never sees it. In each half hour, the car's charging is what Octopus measured coming in minus what the inverter drew from the grid. It costs the same with or without solar and the battery, so it is left out of the savings and shown on its own. Intelligent Octopus Go bills car charging at the night rate whenever it happens, so it is priced that way.</p>
+
+  <h3>Bills</h3>
+  <p>Electricity paid is all imported energy, car included, plus the daily standing charge. Net electricity takes off the export payments. Gas is its energy cost plus its own standing charge.</p>
 
   <h3>Intelligent Octopus Go</h3>
-  <p>On the current tariff, 23:30 to 05:30 is priced at the night rate and the rest of the day at the day rate. Extra cheap slots Octopus gives while the car charges outside that window are not in Octopus's public price data, so on some days the import cost here is slightly higher than the bill.</p>
+  <p>On the current tariff, 23:30 to 05:30 is priced at the night rate and the rest of the day at the day rate. From the day the batteries were fitted, the car's charging is separated out and priced at the night rate, which brings the totals close to the bill. Before that, any car charging outside the night window shows here at the day rate, so those import costs run slightly high.</p>
+
+  <h3>Self-sufficiency and the battery</h3>
+  <p>Self-sufficiency is the share of the house's use that was not bought from the grid. With the battery filling up on the cheap night rate, the house often buys more than it uses in winter, so this reads 0% even while the bill falls. Battery round-trip is energy out for energy in, as the inverter reports it.</p>
 
   <h3>Gas</h3>
   <p>The gas meter reports cubic metres, converted to kilowatt-hours with the standard UK formula: volume × 1.02264 × calorific value (39.5) ÷ 3.6. The bill uses the exact calorific value for each period, so totals can differ by a percent or two.</p>
@@ -305,8 +350,8 @@ dialog p { margin: 4px 0; color: var(--text-2); }
   <p>The price slider matters most. The night rate only covers six hours, and in winter a heat pump will need more than the battery holds, so the realistic price sits somewhere between the night rate and the day rate. The table below the chart shows how the answer moves.</p>
   <p>The grant is the Boiler Upgrade Scheme in England and Wales: £7,500 for an air source heat pump. Payback ignores the boiler you would otherwise replace one day, servicing costs, and any change to how warm the house is kept.</p>
 
-  <h3>What is coming</h3>
-  <p>With the AlphaESS inverter data added, the page will show solar generation, battery use, self-sufficiency, and what the bill would have been with no panels and no battery, so the saving can be measured rather than inferred.</p>
+  <h3>Updates</h3>
+  <p>The figures refresh once a day, mid-morning, after Octopus publishes the previous day's meter readings. Only daily totals are published; the half-hourly detail used to price them stays private.</p>
 </dialog>
 
 <script>
@@ -341,14 +386,25 @@ let charts = {};
 let currentRange = "30";
 
 async function load() {
-  const [money, gas] = await Promise.all([
+  const optional = (url) => fetch(url, { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  const [money, gas, alpha] = await Promise.all([
     fetch("data/octopus_money.json", { cache: "no-store" }).then((r) => r.json()),
-    fetch("data/octopus_gas.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).catch(() => [])
+    optional("data/octopus_gas.json"),
+    optional("data/alpha_daily.json")
   ]);
   gas.forEach((g) => (GAS_BY_DATE[g.date] = g));
+  const alphaByDate = {};
+  alpha.forEach((a) => (alphaByDate[a.date] = a));
   DAYS = money.map((d) => {
     const g = GAS_BY_DATE[d.date] || { gas_kwh: 0, gas_cost_gbp: 0, gas_standing_gbp: 0 };
-    return { ...d, ...g, date: d.date };
+    const a = alphaByDate[d.date];
+    const row = { ...d, ...g, date: d.date, hasKit: false };
+    if (a && d.no_solar_cost_gbp !== undefined) {
+      Object.assign(row, a, { hasKit: true });
+      row.saved_gbp = +(d.no_solar_cost_gbp - d.house_import_cost_gbp).toFixed(2);
+      row.benefit_gbp = +(row.saved_gbp + d.export_earned_gbp).toFixed(2);
+    }
+    return row;
   });
   const params = new URLSearchParams(location.search);
   currentRange = params.get("range") || "30";
@@ -438,23 +494,53 @@ function render() {
   const perDay = (v) => gbp(v / rows.length) + " a day";
 
   tiles("tiles", [
-    { k: "Electricity paid", v: gbp(paid), s: `${gbp(t.impC)} energy + ${gbp(t.std)} standing` },
-    { k: "Earned from export", v: gbp(t.expE), s: `${kwh(t.expK)} at ${pence(t.expK ? t.expE / t.expK * 100 : 0)} average`, cls: "good" },
-    { k: "Net electricity", v: gbp(net), s: perDay(net) },
+    { k: "Electricity paid", v: gbp(paid), s: `${gbp(t.impC)} energy + ${gbp(t.std)} standing, car included` },
+    { k: "Net electricity", v: gbp(net), s: `After ${gbp(t.expE)} export · ${perDay(net)}` },
     { k: "Gas", v: gbp(gas), s: `${kwh(t.gasK)} · ${gbp(t.gasS)} of it standing charge` },
     { k: "Total energy cost", v: gbp(total), s: perDay(total), hero: true },
     { k: "Average import price", v: pence(t.impK ? t.impC / t.impK * 100 : 0), s: `${kwh(t.impK)} bought from the grid` }
   ]);
-  tiles("tiles-next", [
-    { k: "Solar generation", v: "Coming soon", s: "Needs the AlphaESS data", muted: true },
-    { k: "Saved on bills", v: "Coming soon", s: "Against no panels and no battery", muted: true },
-    { k: "Self-sufficiency", v: "Coming soon", s: "Share of the house's use not bought in", muted: true },
-    { k: "Battery round-trip", v: "Coming soon", s: "Energy out for energy in", muted: true }
-  ]);
+
+  // Solar and battery: only the days with inverter data
+  const kit = rows.filter((r) => r.hasKit);
+  const firstKit = DAYS.find((d) => d.hasKit);
+  if (kit.length) {
+    const k = (key) => sum(kit, key);
+    const would = k("no_solar_cost_gbp"), actual = k("house_import_cost_gbp"), exp = k("export_earned_gbp");
+    const saved = would - actual, benefit = saved + exp;
+    tiles("tiles-save", [
+      { k: "Would have paid", v: gbp(would), s: "No panels, no battery" },
+      { k: "Saved on bills", v: gbp(saved), s: "Against the bill on the left", cls: saved >= 0 ? "good" : "bad" },
+      { k: "Actually paid", v: gbp(actual), s: "Before export and standing charge" },
+      { k: "Earned from export", v: gbp(exp), s: `${kwh(k("export_kwh"))} at ${pence(k("export_kwh") ? exp / k("export_kwh") * 100 : 0)}`, cls: "good" },
+      { k: "Total benefit", v: gbp(benefit), s: `A lower bill plus export, ${gbp(benefit / kit.length)} a day`, hero: true }
+    ]);
+    const best = kit.reduce((b, r) => (r.solar_kwh > b.solar_kwh ? r : b), kit[0]);
+    const house = k("house_kwh"), bought = k("grid_import_kwh");
+    const selfSuff = house ? Math.max(0, 1 - bought / house) : 0;
+    tiles("tiles-detail", [
+      { k: "Solar generation", v: kwh(k("solar_kwh")), s: `Best day ${shortDate(best.date)}: ${best.solar_kwh.toFixed(1)} kWh` },
+      { k: "House used", v: kwh(house), s: `${kwh(bought)} bought in, battery charging included` },
+      { k: "Self-sufficiency", v: Math.round(selfSuff * 100) + "%", s: bought >= house ? "Night charging buys more than the house uses, which is the plan" : "Share of the house's use not bought in" },
+      { k: "Battery round-trip", v: (k("battery_charge_kwh") ? k("battery_discharge_kwh") / k("battery_charge_kwh") * 100 : 0).toFixed(1) + "%", s: `${kwh(k("battery_discharge_kwh"))} discharged` + (kit.length < 60 ? " · short periods swing with the battery's starting level" : "") },
+      { k: "EV charging", v: gbp(k("ev_cost_gbp")), s: `${kwh(k("ev_kwh"))}, left out of the savings` }
+    ]);
+    $("save-note").textContent = kit.length < rows.length
+      ? `Solar and battery figures cover the ${kit.length} days in this period with inverter data, from ${fmtDate(kit[0].date)}.`
+      : "";
+  } else {
+    tiles("tiles-save", [
+      { k: "Solar and battery", v: "Not in this period", s: firstKit ? `Inverter data starts ${fmtDate(firstKit.date)}` : "No inverter data yet", muted: true }
+    ]);
+    $("tiles-detail").innerHTML = "";
+    $("save-note").textContent = "";
+  }
+  $("card-benefit").classList.toggle("hidden", !kit.length);
+  $("card-solar").classList.toggle("hidden", !kit.length);
 
   // Buckets: daily up to 3 months, monthly beyond
   const monthly = rows.length > 92;
-  $("bucket-word").textContent = monthly ? "by month" : "by day";
+  document.querySelectorAll(".bucket-word").forEach((el) => (el.textContent = monthly ? "by month" : "by day"));
   const buckets = [];
   rows.forEach((r) => {
     const key = monthly ? r.date.slice(0, 7) : r.date;
@@ -479,6 +565,22 @@ function render() {
     { label: "Imported", data: agg("import_kwh"), color: "--import" },
     { label: "Exported", data: agg("export_kwh").map((v) => -v), color: "--export" }
   ], markers, (v) => Math.abs(v).toFixed(1) + " kWh");
+
+  if (kit.length) {
+    const kb = buckets.map((b) => b.rows.filter((r) => r.hasKit));
+    const firstIdx = kb.findIndex((x) => x.length);
+    const slice = (arr) => arr.slice(firstIdx);
+    const kLabels = slice(labels);
+    const kMarkers = markers.filter((m) => m.index >= firstIdx).map((m) => ({ ...m, index: m.index - firstIdx }));
+    drawBars("chart-benefit", kLabels, [
+      { label: "Benefit", data: slice(kb.map((x) => +sum(x, "benefit_gbp").toFixed(2))), color: "--accent" }
+    ], kMarkers, (v) => gbp(v));
+    const opt = (id, series) => drawBars(id, kLabels, series, kMarkers, (v) => v.toFixed(1) + " kWh", true);
+    opt("chart-solar", [
+      { label: "Solar generated", data: slice(kb.map((x) => +sum(x, "solar_kwh").toFixed(1))), color: "--solar" },
+      { label: "Battery discharged", data: slice(kb.map((x) => +sum(x, "battery_discharge_kwh").toFixed(1))), color: "--battery" }
+    ]);
+  }
 
   // Running total uses daily resolution always
   let run = 0;
@@ -553,8 +655,10 @@ function baseOptions(fmt, markers) {
   };
 }
 
-function drawBars(id, labels, series, markers, fmt) {
+function drawBars(id, labels, series, markers, fmt, grouped = false) {
   charts[id]?.destroy();
+  const options = baseOptions(fmt, markers);
+  if (grouped) { options.scales.x.stacked = false; options.scales.y.stacked = false; }
   charts[id] = new Chart($(id), {
     type: "bar",
     data: {
@@ -565,7 +669,7 @@ function drawBars(id, labels, series, markers, fmt) {
         borderRadius: 4, borderSkipped: false, categoryPercentage: 0.8, barPercentage: 0.9
       }))
     },
-    options: baseOptions(fmt, markers),
+    options,
     plugins: [markerPlugin]
   });
 }
@@ -589,6 +693,8 @@ function drawLine(id, labels, data, markers) {
 const COLS = [
   ["date", "Date"], ["import_kwh", "Imported kWh"], ["import_cost_gbp", "Import £"],
   ["standing_charge_gbp", "Standing £"], ["export_kwh", "Exported kWh"], ["export_earned_gbp", "Export £"],
+  ["solar_kwh", "Solar kWh"], ["house_kwh", "House kWh"], ["ev_kwh", "Car kWh"],
+  ["no_solar_cost_gbp", "Would have paid £"], ["benefit_gbp", "Benefit £"],
   ["gas_kwh", "Gas kWh"], ["gas_cost_gbp", "Gas £"], ["gas_standing_gbp", "Gas standing £"]
 ];
 let tableRows = [];
@@ -596,7 +702,7 @@ function renderTable(rows) {
   tableRows = rows;
   const head = "<tr>" + COLS.map(([, h]) => `<th>${h}</th>`).join("") + "</tr>";
   const body = rows.slice().reverse().map((r) => "<tr>" + COLS.map(([k]) =>
-    `<td>${k === "date" ? fmtDate(r.date) : (k.endsWith("kwh") ? r[k].toFixed(1) : r[k].toFixed(2))}</td>`).join("") + "</tr>").join("");
+    `<td>${k === "date" ? fmtDate(r.date) : r[k] === undefined ? "–" : (k.endsWith("kwh") ? r[k].toFixed(1) : r[k].toFixed(2))}</td>`).join("") + "</tr>").join("");
   $("table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
 }
 $("btn-table").addEventListener("click", (e) => {
@@ -606,7 +712,7 @@ $("btn-table").addEventListener("click", (e) => {
   if (!card.classList.contains("hidden")) card.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 $("btn-csv").addEventListener("click", () => {
-  const lines = [COLS.map(([, h]) => h).join(",")].concat(tableRows.map((r) => COLS.map(([k]) => r[k]).join(",")));
+  const lines = [COLS.map(([, h]) => h).join(",")].concat(tableRows.map((r) => COLS.map(([k]) => r[k] ?? "").join(",")));
   const blob = new Blob([lines.join("\n")], { type: "text/csv" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = `energy-${currentRange}.csv`; a.click();

@@ -16,7 +16,7 @@ import requests
 
 BASE = "https://openapi.alphaess.com/api"
 LONDON = ZoneInfo("Europe/London")
-FIRST_DAY = date(2026, 8, 1)  # before the install, so nothing is missed
+FIRST_DAY = date(2026, 9, 15)  # first day with inverter data
 REFRESH_DAYS = 3  # re-fetch the most recent days, which can still change
 DAILY_FILE = "data/alpha_daily.json"
 CACHE_DIR = ".cache/alpha_halfhour_v2"
