@@ -97,11 +97,19 @@ def load_agreements(mp, is_export):
             continue
         code = a["tariff_code"]
         unit = load_rates(code, "standard-unit-rates", start, end)
+        day_rates = night_rates = None
+        if not unit.rows:
+            # Day/night tariffs (such as the newer Intelligent Octopus Go
+            # products) publish separate day and night rate lists
+            day_rates = load_rates(code, "day-unit-rates", start, end)
+            night_rates = load_rates(code, "night-unit-rates", start, end)
         agreements.append(
             {
                 "start": start,
                 "end": end,
                 "unit": unit,
+                "day": day_rates,
+                "night": night_rates,
                 "standing": None
                 if is_export
                 else load_rates(code, "standing-charges", start, end),
@@ -109,10 +117,23 @@ def load_agreements(mp, is_export):
         )
         # Safe summary: public product name and counts only
         print(
-            f"Agreement {code[5:-2]} "
-            f"{start.date()} to {end.date()}: {len(unit.rows)} unit rate rows"
+            f"Agreement {code[5:-2]} {start.date()} to {end.date()}: "
+            f"{len(unit.rows)} standard, "
+            f"{len(day_rates.rows) if day_rates else 0} day, "
+            f"{len(night_rates.rows) if night_rates else 0} night rate rows"
         )
     return agreements
+
+
+def unit_rate(agreement, t):
+    """Price in pence per kWh for the half hour starting at t."""
+    if agreement.get("day") and agreement.get("night"):
+        local = t.astimezone(LONDON)
+        minutes = local.hour * 60 + local.minute
+        # The cheap night window is 23:30 to 05:30 UK local time
+        is_night = minutes >= 23 * 60 + 30 or minutes < 5 * 60 + 30
+        return agreement["night" if is_night else "day"].at(t)
+    return agreement["unit"].at(t)
 
 
 def find_agreement(agreements, t):
@@ -177,6 +198,7 @@ for mp in points:
     kwh_total = export_kwh if is_export else import_kwh
     pence_total = export_pence if is_export else import_pence
     days_seen = set()
+    unpriced = 0
 
     for start_text, consumption in readings.items():
         t = parse(start_text)
@@ -184,10 +206,16 @@ for mp in points:
         days_seen.add(day)
         kwh_total[day] += consumption
         agreement = find_agreement(agreements, t)
-        if agreement:
-            rate = agreement["unit"].at(t)
-            if rate is not None:
-                pence_total[day] += consumption * rate
+        rate = unit_rate(agreement, t) if agreement else None
+        if rate is not None:
+            pence_total[day] += consumption * rate
+        else:
+            unpriced += 1
+
+    print(
+        f"{'Export' if is_export else 'Import'} readings: {len(readings)}, "
+        f"without a price: {unpriced}"
+    )
 
     if not is_export:
         for day in days_seen:
