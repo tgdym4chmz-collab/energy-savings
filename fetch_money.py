@@ -194,6 +194,8 @@ export_pence = defaultdict(float)
 for mp in points:
     is_export = bool(mp.get("is_export"))
     agreements = load_agreements(mp, is_export)
+    if not is_export:
+        import_agreements = agreements
     readings = load_readings(mp)
     kwh_total = export_kwh if is_export else import_kwh
     pence_total = export_pence if is_export else import_pence
@@ -226,22 +228,49 @@ for mp in points:
                 if charge is not None:
                     standing_pence[day] += charge
 
+# What the house would have paid with no panels and no battery: every
+# half hour of house use (from the AlphaESS inverter) bought from the
+# grid at the import price for that half hour
+no_solar_pence = defaultdict(float)
+no_solar_days = set()
+CACHE_DIR = ".cache/alpha_halfhour"
+if os.path.isdir(CACHE_DIR) and "import_agreements" in globals():
+    for name in sorted(os.listdir(CACHE_DIR)):
+        day = name[:-5]
+        with open(os.path.join(CACHE_DIR, name)) as f:
+            halves = json.load(f)
+        if not halves:
+            continue
+        complete = True
+        for start_text, kwh in halves.items():
+            t = datetime.fromisoformat(start_text)
+            agreement = find_agreement(import_agreements, t.astimezone(UTC))
+            rate = unit_rate(agreement, t.astimezone(UTC)) if agreement else None
+            if rate is None:
+                complete = False
+                break
+            no_solar_pence[day] += kwh * rate
+        if complete:
+            no_solar_days.add(day)
+    print(f"Days priced with no panels and no battery: {len(no_solar_days)}")
+
 # Today is incomplete, so leave it out
 today = datetime.now(LONDON).date().isoformat()
 rows = []
 for day in sorted(set(import_kwh) | set(export_kwh)):
     if day == today:
         continue
-    rows.append(
-        {
-            "date": day,
-            "import_kwh": round(import_kwh[day], 3),
-            "import_cost_gbp": round(import_pence[day] / 100, 2),
-            "standing_charge_gbp": round(standing_pence[day] / 100, 2),
-            "export_kwh": round(export_kwh[day], 3),
-            "export_earned_gbp": round(export_pence[day] / 100, 2),
-        }
-    )
+    row = {
+        "date": day,
+        "import_kwh": round(import_kwh[day], 3),
+        "import_cost_gbp": round(import_pence[day] / 100, 2),
+        "standing_charge_gbp": round(standing_pence[day] / 100, 2),
+        "export_kwh": round(export_kwh[day], 3),
+        "export_earned_gbp": round(export_pence[day] / 100, 2),
+    }
+    if day in no_solar_days:
+        row["no_solar_cost_gbp"] = round(no_solar_pence[day] / 100, 2)
+    rows.append(row)
 
 if not rows:
     raise SystemExit("No data found.")

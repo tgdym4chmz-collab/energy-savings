@@ -2,9 +2,17 @@ name: Fetch energy data
 
 on:
   workflow_dispatch:
+  schedule:
+    # Every day at 10:17 UK winter time (11:17 in summer), after Octopus has
+    # usually published the previous day's meter readings
+    - cron: "17 10 * * *"
 
 permissions:
   contents: write
+
+concurrency:
+  group: fetch-energy
+  cancel-in-progress: false
 
 jobs:
   fetch:
@@ -18,12 +26,27 @@ jobs:
 
       - run: pip install requests
 
+      # Half-hourly detail is kept here, privately, and never committed
+      - name: Restore private cache
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: energy-cache-${{ github.run_id }}
+          restore-keys: energy-cache-
+
       - name: Fetch Octopus data
         env:
           OCTOPUS_API_KEY: ${{ secrets.OCTOPUS_API_KEY }}
           OCTOPUS_MPAN: ${{ secrets.OCTOPUS_MPAN }}
           OCTOPUS_METER_SERIAL: ${{ secrets.OCTOPUS_METER_SERIAL }}
         run: python fetch_data.py
+
+      - name: Fetch AlphaESS solar and battery
+        env:
+          ALPHA_APP_ID: ${{ secrets.ALPHA_APP_ID }}
+          ALPHA_APP_SECRET: ${{ secrets.ALPHA_APP_SECRET }}
+          ALPHA_SERIAL: ${{ secrets.ALPHA_SERIAL }}
+        run: python fetch_alpha.py
 
       - name: Fetch Octopus costs and exports
         env:
@@ -43,4 +66,5 @@ jobs:
           git config user.email "energy-bot@users.noreply.github.com"
           git add data
           git commit -m "Update energy data" || echo "No changes"
+          git pull --rebase
           git push
