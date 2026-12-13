@@ -1,12 +1,718 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Energy Savings</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Energy savings</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f6f4;
+  --surface: #ffffff;
+  --surface-2: #efefec;
+  --border: #e0e0dc;
+  --text: #191919;
+  --text-2: #5e5e5e;
+  --text-3: #8a8a8a;
+  --accent: #0b7a64;
+  --accent-soft: #dcf1ec;
+  --good: #0b7a45;
+  --bad: #b3261e;
+  --grid: #ececec;
+  --import: #f47230;
+  --standing: #00b894;
+  --export: #257de0;
+  --gas: #f2a600;
+  --hp: #00b894;
+  --marker: #6b6b6b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111111;
+    --surface: #191919;
+    --surface-2: #232323;
+    --border: #2e2e2e;
+    --text: #efefef;
+    --text-2: #a8a8a8;
+    --text-3: #7c7c7c;
+    --accent: #3cc4a4;
+    --accent-soft: #123a31;
+    --good: #4cc27e;
+    --bad: #f07b73;
+    --grid: #262626;
+    --import: #e76624;
+    --standing: #00a888;
+    --export: #338ced;
+    --gas: #d28e05;
+    --hp: #00a888;
+    --marker: #9c9c9c;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface: #191919; --surface-2: #232323; --border: #2e2e2e;
+  --text: #efefef; --text-2: #a8a8a8; --text-3: #7c7c7c;
+  --accent: #3cc4a4; --accent-soft: #123a31; --good: #4cc27e; --bad: #f07b73;
+  --grid: #262626; --import: #e76624; --standing: #00a888; --export: #338ced;
+  --gas: #d28e05; --hp: #00a888; --marker: #9c9c9c;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; margin: 0 0 4px; }
+.lede { color: var(--text-2); margin: 0 0 18px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.btn {
+  appearance: none; border: 1px solid var(--border); background: var(--surface);
+  color: var(--text); border-radius: 999px; padding: 6px 14px; font: inherit;
+  font-size: 14px; cursor: pointer; text-decoration: none;
+}
+.btn:hover { border-color: var(--text-3); }
+.btn:focus-visible, .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.period-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin-bottom: 12px; }
+.period-head strong { font-size: 18px; }
+.period-head span { color: var(--text-2); font-size: 14px; }
+
+.chips { display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; margin-bottom: 22px; align-items: start; }
+.chips .label { color: var(--text-3); font-size: 13px; padding-top: 5px; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; font: inherit;
+  font-size: 13px; white-space: nowrap;
+}
+.chip small { color: var(--text-3); margin-left: 4px; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip[aria-pressed="true"] small { color: rgba(255,255,255,.8); }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; }
+.tile {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 14px 16px; min-height: 118px;
+}
+.tile .k { color: var(--text-2); font-size: 13px; }
+.tile .v { font-size: 28px; font-weight: 650; letter-spacing: -0.01em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.tile .s { color: var(--text-2); font-size: 13px; }
+.tile.hero { background: var(--accent-soft); border-color: transparent; }
+.tile.muted { background: transparent; border-style: dashed; }
+.tile.muted .v { color: var(--text-3); font-size: 20px; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 18px 18px 14px; margin-top: 18px;
+}
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+.card-head p { margin: 0; color: var(--text-2); font-size: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--text-2); margin: 4px 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chart { position: relative; height: 300px; }
+.chart.small { height: 240px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-2); font-weight: 600; position: sticky; top: 0; background: var(--surface); }
+.table-wrap { max-height: 420px; overflow: auto; margin-top: 8px; }
+.hidden { display: none !important; }
+
+.hp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 20px; margin-top: 12px; }
+.controls { display: grid; gap: 14px; }
+.control label { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+.control label output { font-weight: 650; font-variant-numeric: tabular-nums; }
+.control .hint { color: var(--text-3); font-size: 12px; margin-top: 2px; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+input[type=number] {
+  width: 100%; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit;
+}
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.verdict { font-size: 15px; margin: 12px 0 0; padding: 12px 14px; background: var(--surface-2); border-radius: 10px; }
+.sens th, .sens td { text-align: center; }
+.sens th:first-child, .sens td:first-child { text-align: left; }
+
+dialog {
+  max-width: 720px; width: calc(100% - 32px); border: 1px solid var(--border); border-radius: 16px;
+  background: var(--surface); color: var(--text); padding: 22px 24px;
+}
+dialog::backdrop { background: rgba(0,0,0,.45); }
+dialog h3 { margin: 18px 0 4px; font-size: 16px; }
+dialog p { margin: 4px 0; color: var(--text-2); }
+.close { float: right; }
+.foot { color: var(--text-3); font-size: 12px; margin-top: 28px; }
+
+@media (max-width: 760px) {
+  h1 { font-size: 25px; }
+  .chips { grid-template-columns: 1fr; gap: 4px; }
+  .chips .label { padding-top: 6px; }
+  .hp-grid { grid-template-columns: 1fr; }
+  .tile .v { font-size: 24px; }
+  .chart { height: 260px; }
+}
+</style>
 </head>
 <body>
-  <h1>My Energy Savings</h1>
-  <p>Coming soon.</p>
+<div class="wrap">
+  <h1>Energy savings</h1>
+  <p class="lede">Octopus half-hourly meter reads and tariff prices for electricity and gas. Solar and battery figures from the AlphaESS inverter are next.</p>
+
+  <div class="nav">
+    <button class="btn" id="btn-table" type="button" aria-expanded="false">Data</button>
+    <button class="btn" id="btn-csv" type="button">Download CSV</button>
+    <a class="btn" href="#heat-pump">Heat pump case</a>
+    <button class="btn" id="btn-about" type="button">About</button>
+  </div>
+
+  <div class="period-head">
+    <strong id="range-title">Last 30 days</strong>
+    <span id="range-dates"></span>
+    <span id="updated"></span>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="tiles" id="tiles"></div>
+  <div class="tiles" id="tiles-next"></div>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Where the money went, <span id="bucket-word">by day</span></h2>
+        <p>Paid above the line, earned below it.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--import)"></i>Electricity bought</span>
+      <span><i style="background:var(--standing)"></i>Standing charge</span>
+      <span><i style="background:var(--export)"></i>Export earnings</span>
+    </div>
+    <div class="chart"><canvas id="chart-money" aria-label="Electricity cost and export earnings over time" role="img"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Energy in and out</h2>
+        <p>Kilowatt-hours bought from the grid above the line, sent back below it.</p>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--import)"></i>Imported</span>
+      <span><i style="background:var(--export)"></i>Exported</span>
+    </div>
+    <div class="chart"><canvas id="chart-energy" aria-label="Imported and exported kilowatt-hours over time" role="img"></canvas></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head">
+      <div>
+        <h2>Running total</h2>
+        <p>What electricity has cost after export earnings, adding up through the period.</p>
+      </div>
+    </div>
+    <div class="chart small"><canvas id="chart-cumulative" aria-label="Cumulative net electricity cost" role="img"></canvas></div>
+  </section>
+
+  <section class="card hidden" id="table-card">
+    <div class="card-head">
+      <div><h2>Every day as a table</h2><p>The figures behind the charts for the period selected.</p></div>
+    </div>
+    <div class="table-wrap"><table id="table"></table></div>
+  </section>
+
+  <section class="card" id="heat-pump">
+    <div class="card-head">
+      <div>
+        <h2>The case for a heat pump</h2>
+        <p>Your real gas use over the last 12 months, priced as if a heat pump had made the same heat.</p>
+      </div>
+    </div>
+
+    <div class="tiles" id="hp-tiles" style="margin-top:12px"></div>
+
+    <div class="hp-grid">
+      <div class="controls">
+        <div class="control">
+          <label for="hp-scop">Heat pump efficiency (SCOP) <output id="hp-scop-out"></output></label>
+          <input type="range" id="hp-scop" min="2.5" max="4.5" step="0.1" value="3.5">
+          <div class="hint">Units of heat per unit of electricity, averaged over a year. 3 to 4 is typical for a well-designed install.</div>
+        </div>
+        <div class="control">
+          <label for="hp-price">Electricity price for the heat pump <output id="hp-price-out"></output></label>
+          <input type="range" id="hp-price" min="6" max="32" step="0.1" value="15">
+          <div class="hint" id="hp-price-hint"></div>
+        </div>
+        <div class="control">
+          <label for="hp-boiler">Your boiler's efficiency <output id="hp-boiler-out"></output></label>
+          <input type="range" id="hp-boiler" min="75" max="95" step="1" value="90">
+          <div class="hint">Gas burned that becomes heat. Modern condensing boilers manage around 85% to 92% in practice.</div>
+        </div>
+        <label class="check"><input type="checkbox" id="hp-cap"> <span>Remove the gas supply entirely, so the gas standing charge goes too</span></label>
+        <div class="control">
+          <label for="hp-quote">Installation quote <output></output></label>
+          <input type="number" id="hp-quote" min="0" step="250" value="10000" inputmode="numeric">
+          <div class="hint">Before the £7,500 Boiler Upgrade Scheme grant, which is taken off automatically.</div>
+        </div>
+      </div>
+      <div>
+        <div class="legend">
+          <span><i style="background:var(--gas)"></i>Gas, as paid</span>
+          <span><i style="background:var(--hp)"></i>Heat pump, estimated</span>
+        </div>
+        <div class="chart small"><canvas id="chart-hp" aria-label="Monthly gas cost compared with estimated heat pump cost" role="img"></canvas></div>
+        <p class="verdict" id="hp-verdict"></p>
+      </div>
+    </div>
+
+    <h3 style="font-size:15px;margin:20px 0 4px">How sensitive is the saving?</h3>
+    <p style="margin:0 0 6px;color:var(--text-2);font-size:13px">Yearly saving against gas, for different efficiencies and electricity prices. Your boiler and standing charge settings apply.</p>
+    <div class="table-wrap" style="max-height:none"><table class="sens" id="hp-sens"></table></div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<dialog id="about">
+  <button class="btn close" type="button" id="about-close">Close</button>
+  <h2>About these figures</h2>
+
+  <h3>Where the numbers come from</h3>
+  <p>Every half hour of electricity and gas is read from the Octopus smart meters and priced at the rate in force for that half hour, using the tariff history on the account. Figures include VAT. Data runs from the first smart meter reading after moving in.</p>
+
+  <h3>The headline row</h3>
+  <p>Electricity paid is what the imported energy cost plus the daily standing charge. Export earnings are what Octopus paid for electricity sent back to the grid. Net electricity is the first minus the second. Gas is its energy cost plus its own standing charge.</p>
+
+  <h3>Intelligent Octopus Go</h3>
+  <p>On the current tariff, 23:30 to 05:30 is priced at the night rate and the rest of the day at the day rate. Extra cheap slots Octopus gives while the car charges outside that window are not in Octopus's public price data, so on some days the import cost here is slightly higher than the bill.</p>
+
+  <h3>Gas</h3>
+  <p>The gas meter reports cubic metres, converted to kilowatt-hours with the standard UK formula: volume × 1.02264 × calorific value (39.5) ÷ 3.6. The bill uses the exact calorific value for each period, so totals can differ by a percent or two.</p>
+
+  <h3>The heat pump case</h3>
+  <p>Heat delivered is the gas burned times the boiler's efficiency. A heat pump making the same heat would use that heat divided by its efficiency (SCOP) in electricity, priced at the rate chosen. It covers heating and hot water, as the boiler does now. It uses the last 12 months whatever period is selected above, so every season is in it.</p>
+  <p>The price slider matters most. The night rate only covers six hours, and in winter a heat pump will need more than the battery holds, so the realistic price sits somewhere between the night rate and the day rate. The table below the chart shows how the answer moves.</p>
+  <p>The grant is the Boiler Upgrade Scheme in England and Wales: £7,500 for an air source heat pump. Payback ignores the boiler you would otherwise replace one day, servicing costs, and any change to how warm the house is kept.</p>
+
+  <h3>What is coming</h3>
+  <p>With the AlphaESS inverter data added, the page will show solar generation, battery use, self-sufficiency, and what the bill would have been with no panels and no battery, so the saving can be measured rather than inferred.</p>
+</dialog>
+
+<script>
+// ---------------------------------------------------------------
+// Settings you can edit
+// ---------------------------------------------------------------
+const EVENTS = [
+  { date: "2025-10-30", label: "Moved in" },
+  { date: "2026-05-10", label: "EV arrived" },      // first day on Intelligent Octopus; change if different
+  { date: "2026-09-15", label: "Batteries fitted" } // approximate, change to the real date
+];
+const BUS_GRANT = 7500;
+const BOILER_UPGRADE_NOTE = "Boiler Upgrade Scheme, England and Wales";
+
+// ---------------------------------------------------------------
+const $ = (id) => document.getElementById(id);
+const gbp = (n, dp = 2) => (n < 0 ? "−£" : "£") + Math.abs(n).toLocaleString("en-GB", { minimumFractionDigits: dp, maximumFractionDigits: dp });
+const gbp0 = (n) => gbp(n, 0);
+const kwh = (n) => Math.round(n).toLocaleString("en-GB") + " kWh";
+const pence = (n) => n.toFixed(1) + "p";
+const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const LONG_MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const fmtDate = (s) => { const [y, m, d] = s.split("-").map(Number); return `${d} ${MONTHS[m-1]} ${y}`; };
+const shortDate = (s) => { const [, m, d] = s.split("-").map(Number); return `${d} ${MONTHS[m-1]}`; };
+const monthLabel = (ym) => { const [y, m] = ym.split("-").map(Number); return `${MONTHS[m-1]} ${String(y).slice(2)}`; };
+const addDays = (s, n) => { const d = new Date(s + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+let DAYS = [];
+let GAS_BY_DATE = {};
+let charts = {};
+let currentRange = "30";
+
+async function load() {
+  const [money, gas] = await Promise.all([
+    fetch("data/octopus_money.json", { cache: "no-store" }).then((r) => r.json()),
+    fetch("data/octopus_gas.json", { cache: "no-store" }).then((r) => (r.ok ? r.json() : [])).catch(() => [])
+  ]);
+  gas.forEach((g) => (GAS_BY_DATE[g.date] = g));
+  DAYS = money.map((d) => {
+    const g = GAS_BY_DATE[d.date] || { gas_kwh: 0, gas_cost_gbp: 0, gas_standing_gbp: 0 };
+    return { ...d, ...g, date: d.date };
+  });
+  const params = new URLSearchParams(location.search);
+  currentRange = params.get("range") || "30";
+  buildChips();
+  render();
+  renderHeatPump();
+  $("foot").textContent = `Data to ${fmtDate(DAYS[DAYS.length - 1].date)}. Figures include VAT.`;
+}
+
+// ---------------------------------------------------------------
+// Periods
+// ---------------------------------------------------------------
+function rangeSpec(key) {
+  const first = DAYS[0].date, last = DAYS[DAYS.length - 1].date;
+  const n = Number(key);
+  if (n) return { from: addDays(last, -(n - 1)), to: last, title: `Last ${n} days` };
+  if (key === "365") return { from: addDays(last, -364), to: last, title: "Rolling 12 months" };
+  if (key === "all") return { from: first, to: last, title: "All time" };
+  if (key.startsWith("m-")) {
+    const ym = key.slice(2), [y, m] = ym.split("-").map(Number);
+    const end = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+    return { from: ym + "-01", to: end < last ? end : last, title: `${LONG_MONTHS[m-1]} ${y}` };
+  }
+  if (key.startsWith("cy-")) {
+    const y = key.slice(3);
+    return { from: `${y}-01-01`, to: `${y}-12-31` < last ? `${y}-12-31` : last, title: y };
+  }
+  const ev = EVENTS.find((e) => "since-" + e.label === key);
+  if (ev) return { from: ev.date, to: last, title: `Since ${ev.label.toLowerCase()}` };
+  return rangeSpec("30");
+}
+
+function buildChips() {
+  const last = DAYS[DAYS.length - 1].date;
+  const months = [...new Set(DAYS.map((d) => d.date.slice(0, 7)))].reverse();
+  const years = [...new Set(DAYS.map((d) => d.date.slice(0, 4)))].reverse();
+  const groups = [
+    ["Period", [["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["365","Rolling 12 months"],["all","All time"]]],
+    ["Since", EVENTS.slice(1).map((e) => ["since-" + e.label, e.label.replace(/ (arrived|fitted)/, ""), shortDate(e.date)])],
+    ["Month", months.map((ym) => ["m-" + ym, monthLabel(ym)])],
+    ["Calendar year", years.map((y) => {
+      const part = y === last.slice(0, 4) || y === DAYS[0].date.slice(0, 4);
+      return ["cy-" + y, y, part ? "part year" : ""];
+    })]
+  ];
+  const root = $("chips");
+  root.innerHTML = "";
+  groups.forEach(([label, items]) => {
+    const l = document.createElement("div"); l.className = "label"; l.textContent = label;
+    const row = document.createElement("div"); row.className = "chip-row";
+    items.forEach(([key, text, sub]) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset.key = key;
+      b.innerHTML = text + (sub ? ` <small>${sub}</small>` : "");
+      b.addEventListener("click", () => {
+        currentRange = key;
+        const p = new URLSearchParams(location.search); p.set("range", key);
+        history.replaceState(null, "", "?" + p.toString());
+        render();
+      });
+      row.appendChild(b);
+    });
+    root.append(l, row);
+  });
+}
+
+// ---------------------------------------------------------------
+// Main render
+// ---------------------------------------------------------------
+function sum(rows, k) { return rows.reduce((a, r) => a + (r[k] || 0), 0); }
+
+function render() {
+  document.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.key === currentRange)));
+  const spec = rangeSpec(currentRange);
+  const rows = DAYS.filter((d) => d.date >= spec.from && d.date <= spec.to);
+  if (!rows.length) return;
+  $("range-title").textContent = spec.title;
+  $("range-dates").textContent = `${fmtDate(rows[0].date)} – ${fmtDate(rows[rows.length - 1].date)}`;
+  $("updated").textContent = `${rows.length} days`;
+
+  const t = {
+    impK: sum(rows, "import_kwh"), impC: sum(rows, "import_cost_gbp"), std: sum(rows, "standing_charge_gbp"),
+    expK: sum(rows, "export_kwh"), expE: sum(rows, "export_earned_gbp"),
+    gasK: sum(rows, "gas_kwh"), gasC: sum(rows, "gas_cost_gbp"), gasS: sum(rows, "gas_standing_gbp")
+  };
+  const paid = t.impC + t.std, net = paid - t.expE, gas = t.gasC + t.gasS, total = net + gas;
+  const perDay = (v) => gbp(v / rows.length) + " a day";
+
+  tiles("tiles", [
+    { k: "Electricity paid", v: gbp(paid), s: `${gbp(t.impC)} energy + ${gbp(t.std)} standing` },
+    { k: "Earned from export", v: gbp(t.expE), s: `${kwh(t.expK)} at ${pence(t.expK ? t.expE / t.expK * 100 : 0)} average`, cls: "good" },
+    { k: "Net electricity", v: gbp(net), s: perDay(net) },
+    { k: "Gas", v: gbp(gas), s: `${kwh(t.gasK)} · ${gbp(t.gasS)} of it standing charge` },
+    { k: "Total energy cost", v: gbp(total), s: perDay(total), hero: true },
+    { k: "Average import price", v: pence(t.impK ? t.impC / t.impK * 100 : 0), s: `${kwh(t.impK)} bought from the grid` }
+  ]);
+  tiles("tiles-next", [
+    { k: "Solar generation", v: "Coming soon", s: "Needs the AlphaESS data", muted: true },
+    { k: "Saved on bills", v: "Coming soon", s: "Against no panels and no battery", muted: true },
+    { k: "Self-sufficiency", v: "Coming soon", s: "Share of the house's use not bought in", muted: true },
+    { k: "Battery round-trip", v: "Coming soon", s: "Energy out for energy in", muted: true }
+  ]);
+
+  // Buckets: daily up to 3 months, monthly beyond
+  const monthly = rows.length > 92;
+  $("bucket-word").textContent = monthly ? "by month" : "by day";
+  const buckets = [];
+  rows.forEach((r) => {
+    const key = monthly ? r.date.slice(0, 7) : r.date;
+    let b = buckets[buckets.length - 1];
+    if (!b || b.key !== key) { b = { key, from: r.date, rows: [] }; buckets.push(b); }
+    b.rows.push(r);
+  });
+  const labels = buckets.map((b) => (monthly ? monthLabel(b.key) : shortDate(b.key)));
+  const agg = (k) => buckets.map((b) => +sum(b.rows, k).toFixed(2));
+  const markers = EVENTS.map((e) => {
+    const i = buckets.findIndex((b) => (monthly ? e.date.slice(0, 7) === b.key : e.date === b.key));
+    return i >= 0 ? { index: i, label: e.label } : null;
+  }).filter(Boolean);
+
+  drawBars("chart-money", labels, [
+    { label: "Electricity bought", data: agg("import_cost_gbp"), color: "--import" },
+    { label: "Standing charge", data: agg("standing_charge_gbp"), color: "--standing" },
+    { label: "Export earnings", data: agg("export_earned_gbp").map((v) => -v), color: "--export" }
+  ], markers, (v) => gbp(Math.abs(v)));
+
+  drawBars("chart-energy", labels, [
+    { label: "Imported", data: agg("import_kwh"), color: "--import" },
+    { label: "Exported", data: agg("export_kwh").map((v) => -v), color: "--export" }
+  ], markers, (v) => Math.abs(v).toFixed(1) + " kWh");
+
+  // Running total uses daily resolution always
+  let run = 0;
+  const cumLabels = [], cum = [];
+  rows.forEach((r) => {
+    run += r.import_cost_gbp + r.standing_charge_gbp - r.export_earned_gbp;
+    cumLabels.push(shortDate(r.date) + (monthly ? " " + r.date.slice(2, 4) : ""));
+    cum.push(+run.toFixed(2));
+  });
+  const cumMarkers = EVENTS.map((e) => {
+    const i = rows.findIndex((r) => r.date === e.date);
+    return i >= 0 ? { index: i, label: e.label } : null;
+  }).filter(Boolean);
+  drawLine("chart-cumulative", cumLabels, cum, cumMarkers);
+
+  renderTable(rows);
+}
+
+function tiles(id, list) {
+  $(id).innerHTML = list.map((t) => `
+    <div class="tile${t.hero ? " hero" : ""}${t.muted ? " muted" : ""}">
+      <div class="k">${t.k}</div>
+      <div class="v ${t.cls || ""}">${t.v}</div>
+      <div class="s">${t.s}</div>
+    </div>`).join("");
+}
+
+// ---------------------------------------------------------------
+// Charts
+// ---------------------------------------------------------------
+const markerPlugin = {
+  id: "markers",
+  afterDatasetsDraw(chart, _args, opts) {
+    const list = opts.list || [];
+    if (!list.length) return;
+    const { ctx, chartArea, scales } = chart;
+    ctx.save();
+    ctx.strokeStyle = css("--marker");
+    ctx.fillStyle = css("--text-2");
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1;
+    ctx.font = "12px -apple-system, Segoe UI, sans-serif";
+    list.forEach((m, n) => {
+      const x = scales.x.getPixelForValue(m.index);
+      ctx.beginPath(); ctx.moveTo(x, chartArea.top + 14); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+      const w = ctx.measureText(m.label).width;
+      const tx = Math.min(Math.max(x - w / 2, chartArea.left), chartArea.right - w);
+      ctx.fillText(m.label, tx, chartArea.top + 10);
+    });
+    ctx.restore();
+  }
+};
+
+function baseOptions(fmt, markers) {
+  return {
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: { mode: "index", intersect: false },
+    layout: { padding: { top: 16 } },
+    plugins: {
+      legend: { display: false },
+      markers: { list: markers },
+      tooltip: {
+        callbacks: { label: (c) => ` ${c.dataset.label}: ${fmt(c.parsed.y)}` },
+        backgroundColor: css("--surface"), titleColor: css("--text"), bodyColor: css("--text"),
+        borderColor: css("--border"), borderWidth: 1, padding: 10, boxPadding: 4
+      }
+    },
+    scales: {
+      x: { stacked: true, grid: { display: false }, ticks: { color: css("--text-3"), maxRotation: 0, autoSkipPadding: 12 }, border: { color: css("--border") } },
+      y: { stacked: true, grid: { color: css("--grid") }, ticks: { color: css("--text-3"), callback: (v) => fmt(v) }, border: { display: false } }
+    }
+  };
+}
+
+function drawBars(id, labels, series, markers, fmt) {
+  charts[id]?.destroy();
+  charts[id] = new Chart($(id), {
+    type: "bar",
+    data: {
+      labels,
+      datasets: series.map((s) => ({
+        label: s.label, data: s.data, backgroundColor: css(s.color),
+        borderColor: css("--surface"), borderWidth: { top: 1, bottom: 1, left: 0, right: 0 },
+        borderRadius: 4, borderSkipped: false, categoryPercentage: 0.8, barPercentage: 0.9
+      }))
+    },
+    options: baseOptions(fmt, markers),
+    plugins: [markerPlugin]
+  });
+}
+
+function drawLine(id, labels, data, markers) {
+  charts[id]?.destroy();
+  const opts = baseOptions((v) => gbp0(v), markers);
+  opts.scales.x.stacked = false; opts.scales.y.stacked = false;
+  opts.plugins.tooltip.callbacks.label = (c) => ` Net so far: ${gbp(c.parsed.y)}`;
+  charts[id] = new Chart($(id), {
+    type: "line",
+    data: { labels, datasets: [{ label: "Net so far", data, borderColor: css("--accent"), borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.15, fill: false }] },
+    options: opts,
+    plugins: [markerPlugin]
+  });
+}
+
+// ---------------------------------------------------------------
+// Table and CSV
+// ---------------------------------------------------------------
+const COLS = [
+  ["date", "Date"], ["import_kwh", "Imported kWh"], ["import_cost_gbp", "Import £"],
+  ["standing_charge_gbp", "Standing £"], ["export_kwh", "Exported kWh"], ["export_earned_gbp", "Export £"],
+  ["gas_kwh", "Gas kWh"], ["gas_cost_gbp", "Gas £"], ["gas_standing_gbp", "Gas standing £"]
+];
+let tableRows = [];
+function renderTable(rows) {
+  tableRows = rows;
+  const head = "<tr>" + COLS.map(([, h]) => `<th>${h}</th>`).join("") + "</tr>";
+  const body = rows.slice().reverse().map((r) => "<tr>" + COLS.map(([k]) =>
+    `<td>${k === "date" ? fmtDate(r.date) : (k.endsWith("kwh") ? r[k].toFixed(1) : r[k].toFixed(2))}</td>`).join("") + "</tr>").join("");
+  $("table").innerHTML = `<thead>${head}</thead><tbody>${body}</tbody>`;
+}
+$("btn-table").addEventListener("click", (e) => {
+  const card = $("table-card");
+  card.classList.toggle("hidden");
+  e.currentTarget.setAttribute("aria-expanded", String(!card.classList.contains("hidden")));
+  if (!card.classList.contains("hidden")) card.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("btn-csv").addEventListener("click", () => {
+  const lines = [COLS.map(([, h]) => h).join(",")].concat(tableRows.map((r) => COLS.map(([k]) => r[k]).join(",")));
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = `energy-${currentRange}.csv`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$("btn-about").addEventListener("click", () => $("about").showModal());
+$("about-close").addEventListener("click", () => $("about").close());
+
+// ---------------------------------------------------------------
+// Heat pump case
+// ---------------------------------------------------------------
+function renderHeatPump() {
+  const last = DAYS[DAYS.length - 1].date;
+  const from = addDays(last, -364);
+  const gasRows = Object.values(GAS_BY_DATE).filter((g) => g.date >= from && g.date <= last).sort((a, b) => a.date.localeCompare(b.date));
+  if (!gasRows.length) { $("heat-pump").classList.add("hidden"); return; }
+
+  // Recent average import price as a sensible starting point
+  const recent = DAYS.filter((d) => d.date > addDays(last, -90));
+  const recentPrice = sum(recent, "import_cost_gbp") / sum(recent, "import_kwh") * 100;
+  const priceInput = $("hp-price");
+  priceInput.value = recentPrice.toFixed(1);
+  $("hp-price-hint").textContent = `Starts at your last 90 days' average import price, ${pence(recentPrice)}, which includes the battery's night charging. Winter heating will need more than the battery holds, so try a higher figure too.`;
+
+  const byMonth = {};
+  gasRows.forEach((g) => {
+    const k = g.date.slice(0, 7);
+    byMonth[k] = byMonth[k] || { kwh: 0, cost: 0, standing: 0 };
+    byMonth[k].kwh += g.gas_kwh; byMonth[k].cost += g.gas_cost_gbp; byMonth[k].standing += g.gas_standing_gbp;
+  });
+  const months = Object.keys(byMonth).sort();
+  const gasK = sum(gasRows, "gas_kwh"), gasC = sum(gasRows, "gas_cost_gbp"), gasS = sum(gasRows, "gas_standing_gbp");
+
+  function calc(scop, price, boiler, capOff) {
+    const heat = gasK * boiler;
+    const hpKwh = heat / scop;
+    const hpCost = hpKwh * price / 100;
+    const gasTotal = gasC + (capOff ? gasS : 0);
+    return { heat, hpKwh, hpCost, saving: gasTotal - hpCost, gasTotal };
+  }
+
+  function update() {
+    const scop = +$("hp-scop").value, price = +$("hp-price").value, boiler = +$("hp-boiler").value / 100;
+    const capOff = $("hp-cap").checked, quote = Math.max(0, +$("hp-quote").value || 0);
+    $("hp-scop-out").textContent = scop.toFixed(1);
+    $("hp-price-out").textContent = pence(price);
+    $("hp-boiler-out").textContent = Math.round(boiler * 100) + "%";
+    const r = calc(scop, price, boiler, capOff);
+    const net = Math.max(0, quote - BUS_GRANT);
+
+    tiles("hp-tiles", [
+      { k: "Gas in the last 12 months", v: gbp0(gasC + gasS), s: `${kwh(gasK)} · ${gbp0(gasS)} standing charge` },
+      { k: "Heat the house needed", v: kwh(r.heat), s: `Gas burned × ${Math.round(boiler * 100)}% boiler efficiency` },
+      { k: "Heat pump would have cost", v: gbp0(r.hpCost), s: `${kwh(r.hpKwh)} of electricity at ${pence(price)}` },
+      { k: "Saving a year", v: gbp0(r.saving), s: capOff ? "Including the gas standing charge" : "Gas standing charge kept", cls: r.saving >= 0 ? "good" : "bad", hero: true }
+    ]);
+
+    let verdict;
+    if (r.saving <= 0) {
+      verdict = `At ${pence(price)} and a SCOP of ${scop.toFixed(1)}, a heat pump would have cost ${gbp0(-r.saving)} more than gas over the last 12 months.`;
+    } else {
+      const years = net / r.saving;
+      verdict = `At ${pence(price)} and a SCOP of ${scop.toFixed(1)}, a heat pump would have saved ${gbp0(r.saving)} over the last 12 months. ` +
+        (net === 0 ? `The grant covers the quote.` :
+          `After the ${gbp0(BUS_GRANT)} grant, a ${gbp0(quote)} quote leaves ${gbp0(net)} to pay, which this saving recovers in about ${years.toFixed(1)} years.`);
+    }
+    $("hp-verdict").textContent = verdict;
+
+    const labels = months.map(monthLabel);
+    const gasSeries = months.map((m) => +(byMonth[m].cost + (capOff ? byMonth[m].standing : 0)).toFixed(2));
+    const hpSeries = months.map((m) => +(byMonth[m].kwh * boiler / scop * price / 100).toFixed(2));
+    charts["chart-hp"]?.destroy();
+    const opts = baseOptions((v) => gbp0(v), []);
+    opts.scales.x.stacked = false; opts.scales.y.stacked = false;
+    opts.plugins.tooltip.callbacks.label = (c) => ` ${c.dataset.label}: ${gbp(c.parsed.y)}`;
+    charts["chart-hp"] = new Chart($("chart-hp"), {
+      type: "bar",
+      data: { labels, datasets: [
+        { label: "Gas, as paid", data: gasSeries, backgroundColor: css("--gas"), borderRadius: 4, borderSkipped: "start", categoryPercentage: 0.75, barPercentage: 0.9 },
+        { label: "Heat pump, estimated", data: hpSeries, backgroundColor: css("--hp"), borderRadius: 4, borderSkipped: "start", categoryPercentage: 0.75, barPercentage: 0.9 }
+      ] },
+      options: opts
+    });
+
+    const prices = [8, 12, 16, 20, 25];
+    const scops = [3.0, 3.5, 4.0];
+    let html = "<thead><tr><th>SCOP</th>" + prices.map((p) => `<th>${p}p</th>`).join("") + "</tr></thead><tbody>";
+    scops.forEach((s) => {
+      html += `<tr><td>${s.toFixed(1)}</td>` + prices.map((p) => {
+        const v = calc(s, p, boiler, capOff).saving;
+        return `<td class="${v >= 0 ? "good" : "bad"}">${gbp0(v)}</td>`;
+      }).join("") + "</tr>";
+    });
+    $("hp-sens").innerHTML = html + "</tbody>";
+  }
+
+  ["hp-scop", "hp-price", "hp-boiler", "hp-cap", "hp-quote"].forEach((id) => ($(id).oninput = update));
+  update();
+}
+
+// Redraw colours if the system theme changes
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { render(); renderHeatPump(); });
+
+load().catch(() => {
+  document.querySelector(".wrap").insertAdjacentHTML("beforeend", "<p class='bad'>Could not load the data files.</p>");
+});
+</script>
 </body>
 </html>
