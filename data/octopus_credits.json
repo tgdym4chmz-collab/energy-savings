@@ -148,5 +148,10 @@
   {
     "date": "2026-12-15",
     "charge_pack": 1.13
+  },
+  {
+    "date": "2026-12-16",
+    "charge_pack": 0.38,
+    "happy_hour": 0.9
   }
 ]
