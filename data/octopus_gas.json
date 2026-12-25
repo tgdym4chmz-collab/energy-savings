@@ -2518,5 +2518,11 @@
     "gas_kwh": 37.656,
     "gas_cost_gbp": 3.33,
     "gas_standing_gbp": 0.29
+  },
+  {
+    "date": "2026-12-23",
+    "gas_kwh": 31.294,
+    "gas_cost_gbp": 2.77,
+    "gas_standing_gbp": 0.29
   }
 ]
