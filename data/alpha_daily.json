@@ -1109,5 +1109,16 @@
     "battery_discharge_kwh": 11.8,
     "battery_grid_charge_kwh": 10.8,
     "ev_charger_kwh": 0.0
+  },
+  {
+    "date": "2026-12-25",
+    "solar_kwh": 3.47,
+    "house_kwh": 5.0,
+    "grid_import_kwh": 12.41,
+    "grid_export_kwh": 5.78,
+    "battery_charge_kwh": 12.1,
+    "battery_discharge_kwh": 7.0,
+    "battery_grid_charge_kwh": 10.9,
+    "ev_charger_kwh": 0.0
   }
 ]
