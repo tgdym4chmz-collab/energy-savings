@@ -3882,12 +3882,25 @@
     "import_kwh": 7.872,
     "import_cost_gbp": 0.74,
     "standing_charge_gbp": 0.43,
-    "export_kwh": 0.0,
-    "export_earned_gbp": 0.0,
+    "export_kwh": 4.761,
+    "export_earned_gbp": 0.57,
     "house_import_cost_gbp": 0.69,
     "ev_kwh": 0.62,
     "ev_cost_gbp": 0.05,
     "no_solar_cost_gbp": 1.01,
     "panels_only_net_gbp": 0.98
+  },
+  {
+    "date": "2026-12-27",
+    "import_kwh": 14.644,
+    "import_cost_gbp": 1.19,
+    "standing_charge_gbp": 0.43,
+    "export_kwh": 0.0,
+    "export_earned_gbp": 0.0,
+    "house_import_cost_gbp": 0.82,
+    "ev_kwh": 4.85,
+    "ev_cost_gbp": 0.37,
+    "no_solar_cost_gbp": 1.4,
+    "panels_only_net_gbp": 1.24
   }
 ]
